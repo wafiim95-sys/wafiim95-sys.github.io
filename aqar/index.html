@@ -28,7 +28,7 @@ svg{display:block}
 .cta{background:#25d366;color:#fff;border-radius:22px;padding:7px 16px;font-weight:700;font-size:14px;white-space:nowrap;display:flex;gap:6px;align-items:center}
 @media(max-width:720px){.menu{display:none}}
 /* hero */
-.hero{position:relative;background:radial-gradient(1200px 500px at 80% -10%,#1b6a72 0,transparent 60%),linear-gradient(160deg,#07242a,#0e4a52 70%,#0e7c7b);color:#fff;padding:46px 0 110px;overflow:hidden}
+.hero{position:relative;background:radial-gradient(1200px 500px at 80% -10%,#1b6a72 0,transparent 60%),linear-gradient(160deg,#07242a,#0e4a52 70%,#0e7c7b);color:#fff;padding:34px 0 100px;overflow:hidden}
 .hero .sky{position:absolute;inset:auto 0 0 0;opacity:.18}
 .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(200,164,92,.16);border:1px solid rgba(200,164,92,.5);color:var(--gold2);padding:5px 14px;border-radius:30px;font-size:14px;font-weight:700}
 .hero h1{font-size:clamp(30px,6.4vw,50px);line-height:1.3;font-weight:800;margin:16px 0 10px;max-width:620px}
@@ -39,8 +39,8 @@ svg{display:block}
 .stats div span{font-size:13px;color:#b9d2d2}
 /* search card */
 .search{position:relative;margin-top:-78px;z-index:5;background:#fff;border-radius:22px;box-shadow:var(--sh);padding:14px;border:1px solid var(--ln)}
-.nl{display:flex;align-items:center;gap:8px;border:2px solid var(--ln);border-radius:14px;padding:6px 8px 6px 6px;margin-bottom:8px;background:#fff}.nl:focus-within{border-color:var(--teal)}.nl input{border:0;padding:8px;box-shadow:none!important}.nlr{display:none;background:#eaf5f4;border-radius:10px;padding:8px 12px;font-size:14px;margin-bottom:8px;color:var(--ink)}.nlx{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
-.adv{margin-top:4px}.adv summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:14px;padding:6px 2px;list-style:none}.adv summary::before{content:"+ "}.adv[open] summary::before{content:"− "}.nl{padding:8px 10px 8px 8px!important;border-width:2px}.nl input{font-size:18px!important}
+.nl{display:flex;align-items:center;gap:8px;border:2px solid var(--ln);border-radius:14px;padding:6px 8px 6px 6px;margin-bottom:8px;background:#fff}.nl:focus-within{border-color:var(--teal)}.nl input{border:0;padding:8px;box-shadow:none!important}.mic{border:0;background:#eaf5f4;color:var(--teal);width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}.mic.on{background:#e0245e;color:#fff}.nlr{display:none;background:#eaf5f4;border-radius:10px;padding:8px 12px;font-size:14px;margin-bottom:8px;color:var(--ink)}.nlx{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.adv{display:none}.adv0{margin-top:4px}.adv summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:14px;padding:6px 2px;list-style:none}.adv summary::before{content:"+ "}.adv[open] summary::before{content:"− "}.nl{padding:8px 10px 8px 8px!important;border-width:2px}.nl input{font-size:18px!important}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#eef3f3;border-radius:14px;padding:4px;gap:4px}
 .seg button{border:0;background:none;padding:11px 4px;border-radius:11px;font:inherit;font-weight:700;color:var(--mu);cursor:pointer;display:flex;gap:6px;align-items:center;justify-content:center}
 .seg button.on{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(10,47,53,.3)}
@@ -94,7 +94,7 @@ section.blk{padding:42px 0 6px}
 .form h3{font-size:19px;color:var(--ink);font-weight:800}
 .form .sub{color:var(--mu);font-size:14px;margin-bottom:12px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.res{background:linear-gradient(135deg,#eaf5f4,#f5f1e4);border-radius:14px;padding:14px;margin-top:12px;font-size:15px}
+.photo{background:#fff8e6;border:1px solid #f0dca0;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px;color:#6b5513}.more{margin:8px 0}.more summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:14px}label.ck{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tx);margin:10px 0 0}label.ck input{width:18px;height:18px;padding:0;accent-color:var(--teal)}.faq details{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px 16px;margin-bottom:8px}.faq summary{cursor:pointer;font-weight:700;color:var(--ink)}.faq p{color:var(--mu);margin-top:6px;font-size:15px}.res{background:linear-gradient(135deg,#eaf5f4,#f5f1e4);border-radius:14px;padding:14px;margin-top:12px;font-size:15px}
 .res b{color:var(--ink)}
 .res .big{font-size:26px;font-weight:800;color:var(--teal)}
 .note{background:#fff8e6;border:1px solid #f0dca0;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px;color:#6b5513}
@@ -121,6 +121,7 @@ footer b{color:#fff;font-size:18px}
 <symbol id="i-bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.500"/></g></symbol>
 <symbol id="i-area" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h16v16H4zM4 10h6V4M14 20v-6h6"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></g></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></g></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5 9-10"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11l18-8-8 18-2-8z"/></symbol>
@@ -137,14 +138,14 @@ footer b{color:#fff;font-size:18px}
 <div class="wrap" style="position:relative">
 <span class="badge"><svg width="16" height="16"><use href="#i-check"/></svg>مجاني حالياً · وبعدها عمولة 1% فقط</span>
 <h1>أقرب طريق لعقارك في <em>نجران</em></h1>
-<p class="lead">إيجار، شراء، أو بيع. ابحث بالحي والسعر، وتواصل مع المالك مباشرة على واتساب بدون تعقيد.</p>
-<div class="stats"><div><b>1%</b><span>عمولة بعد الإطلاق</span></div><div><b>0 ﷼</b><span>رسوم العرض حالياً</span></div><div><b>واتساب</b><span>تواصل مباشر</span></div></div>
+<p class="lead">اكتب اللي تبيه بكلامك العادي، ويطلع لك العقار المناسب. وتواصل مباشرة على واتساب.</p>
 </div></div>
 
 <div class="wrap">
 <div class="search" id="search">
-<div class="nl"><svg width="22" height="22" style="color:var(--teal);flex:none"><use href="#i-search"/></svg><input id="nl" placeholder="اكتب اللي تبيه: ابغى ارض بمساحة ٦٠٠ متر" autocomplete="off"><button class="btn gold s" id="nlgo">ابحث</button></div>
+<div class="nl"><svg width="22" height="22" style="color:var(--teal);flex:none"><use href="#i-search"/></svg><input id="nl" placeholder="مثال: ابغى ارض ٦٠٠ متر" autocomplete="off"><button class="mic" id="mic" title="تحدث" style="display:none"><svg width="22" height="22"><use href="#i-mic"/></svg></button><button class="btn gold" id="nlgo">ابحث</button></div>
 <div id="nlr" class="nlr"></div>
+<div class="nlx" id="recent"></div>
 <div class="nlx"><button class="chip" data-q="ابغى عقار">ابغى عقار</button><button class="chip" data-q="ابغى ارض بمساحة ٦٠٠ متر">أرض بمساحة ٦٠٠ متر</button><button class="chip" data-q="ابغى ايجار بمبلغ ٢٠ ألف">إيجار بمبلغ ٢٠ ألف</button><button class="chip" data-q="ابغى فيلا في الفهد بـ ٥٠٠ ألف">فيلا في الفهد بـ ٥٠٠ ألف</button></div>
 <details class="adv"><summary>بحث متقدم (اختياري)</summary>
 <div class="seg" id="seg">
@@ -187,12 +188,19 @@ footer b{color:#fff;font-size:18px}
 <div><label>الميزانية (ريال)</label><input id="wb" type="number" inputmode="numeric"></div><div><label>المساحة (م²)</label><input id="wa" type="number" inputmode="numeric"></div></div>
 <label>ملاحظات</label><textarea id="wnote" rows="2" placeholder="غرف، شارع، واجهة..."></textarea>
 <p style="margin-top:12px"><button class="btn wa" id="wsend" style="width:100%"><svg width="18" height="18"><use href="#i-send"/></svg>أرسل الطلب واتساب</button></p></div>
-<div class="card form"><h3>اعرض عقارك</h3><p class="sub">للبيع أو الإيجار. العرض <b>مجاني حالياً</b>، وبعد الإطلاق عمولة <b>1%</b> فقط من الصفقة بعد إتمامها.</p>
-<div class="f2"><div><label>الاسم</label><input id="sn"></div><div><label>أبي</label><select id="sp"><option>أبيع</option><option>أأجّر</option></select></div>
-<div><label>نوع العقار</label><select id="st"><option>أرض</option><option>فيلا</option><option>شقة</option><option>دور</option><option>محل</option><option>مزرعة</option><option>استراحة</option></select></div><div><label>الحي</label><input id="sd" list="dl"></div>
-<div><label>السعر المطلوب (ريال)</label><input id="sc" type="number" inputmode="numeric"></div><div><label>المساحة (م²)</label><input id="sa" type="number" inputmode="numeric"></div></div>
-<label>تفاصيل</label><textarea id="snote" rows="2" placeholder="غرف، عرض الشارع، صك..."></textarea>
+<div class="card form"><h3>اعرض عقارك بسرعة</h3><p class="sub">ثلاث خانات تكفي. العرض <b>مجاني حالياً</b>، وبعد الإطلاق عمولة <b>1%</b> فقط بعد إتمام الصفقة.</p>
+<div class="photo">📷 الصور أهم شي: بعد الإرسال أرسل ٣ صور أو أكثر في نفس محادثة واتساب وننزل عقارك بالصور.</div>
+<div class="f2"><div><label>أبي</label><select id="sp"><option>أبيع</option><option>أأجّر</option></select></div>
+<div><label>نوع العقار</label><select id="st"><option>أرض</option><option>فيلا</option><option>شقة</option><option>دور</option><option>محل</option><option>مزرعة</option><option>استراحة</option></select></div>
+<div><label>الحي</label><input id="sd" list="dl"></div><div><label>السعر المطلوب (ريال)</label><input id="sc" type="number" inputmode="numeric"></div></div>
 <div id="sfee" class="res" style="display:none"></div>
+<details class="more"><summary>تفاصيل إضافية (اختياري)</summary>
+<div class="f2" style="margin-top:10px"><div><label>الاسم</label><input id="sn"></div><div><label>المساحة (م²)</label><input id="sa" type="number" inputmode="numeric"></div>
+<div><label>عدد الغرف</label><input id="sr" type="number" inputmode="numeric"></div><div><label>طريقة التواصل المفضلة</label><select id="spref"><option>واتساب</option><option>اتصال</option><option>الاثنين</option></select></div></div>
+<label>رابط الموقع على خرائط قوقل</label><input id="sloc" placeholder="الصق الرابط هنا">
+<label style="margin-top:10px">وصف</label><textarea id="snote" rows="2" placeholder="عرض الشارع، صك، زاوية..."></textarea>
+<label class="ck"><input type="checkbox" id="sneg"> السعر قابل للتفاوض</label></details>
+<label class="ck"><input type="checkbox" id="spriv" checked> اخفاء رقمي: المهتمين يتواصلون معنا ونوصلهم لك</label>
 <p style="margin-top:12px"><button class="btn gold" id="ssend" style="width:100%"><svg width="18" height="18"><use href="#i-send"/></svg>أرسل العرض واتساب</button></p></div>
 </div>
 </section>
@@ -219,6 +227,12 @@ footer b{color:#fff;font-size:18px}
 <p style="margin-top:12px"><button class="btn o s" id="cshare"><svg width="16" height="16"><use href="#i-share"/></svg>شارك القائمة</button></p></div>
 </div>
 </section>
+<section class="blk faq" id="faq"><div class="sh"><div><h2>أسئلة شائعة</h2></div></div>
+<details><summary>هل الخدمة مجانية؟</summary><p>نعم، العرض والبحث مجانيين حالياً. بعد الإطلاق تكون العمولة 1% فقط من قيمة الصفقة بعد إتمامها.</p></details>
+<details><summary>كيف أعرض عقاري؟</summary><p>عبّي نموذج "اعرض عقارك" وأرسله واتساب، ثم أرسل الصور في نفس المحادثة.</p></details>
+<details><summary>هل يظهر رقمي للناس؟</summary><p>لا. العقارات تظهر برقم المنصة، والمهتم يتواصل معنا ونوصله لك.</p></details>
+<details><summary>كيف أبحث؟</summary><p>اكتب اللي تبيه بالعامية في المربع بالأعلى، مثل: ابغى ارض بمساحة ٦٠٠ متر.</p></details>
+</section>
 </div>
 
 <footer><div class="wrap">
@@ -242,13 +256,15 @@ function art(t){const c=PAL[t]||PAL["فيلا"];let s;
  else if(t==="محل")s='<rect x="110" y="80" width="180" height="110" fill="#fff" opacity=".92"/><path d="M100 80l20-34h160l20 34z" fill="'+c[1]+'"/><rect x="130" y="108" width="80" height="82" fill="'+c[1]+'" opacity=".55"/><rect x="226" y="108" width="48" height="40" fill="'+c[1]+'" opacity=".35"/>';
  else s='<path d="M110 100L200 40l90 60v90H110z" fill="#fff" opacity=".93"/><path d="M96 104L200 32l104 72" fill="none" stroke="'+c[1]+'" stroke-width="10" stroke-linejoin="round"/><rect x="178" y="130" width="44" height="60" rx="4" fill="'+c[1]+'"/><rect x="128" y="118" width="32" height="30" fill="'+c[1]+'" opacity=".4"/><rect x="240" y="118" width="32" height="30" fill="'+c[1]+'" opacity=".4"/>';
  return '<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g'+t+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="400" height="200" fill="url(#g'+t+')"/><rect y="190" width="400" height="10" fill="#000" opacity=".15"/>'+s+'</svg>'}
+const isNew=x=>x.added&&(Date.now()-new Date(x.added))<7*864e5;
 function card(x){const pm=x.area?x.price/x.area:0,rent=x.purpose==="إيجار";
  const im=x.image?'<img loading="lazy" alt="" src="'+x.image+'">':art(x.type);
- return `<article class="card pc"><div class="img">${im}<span class="tag">${rent?"للإيجار":"للبيع"}</span><button class="heart" onclick="tf('${x.id}')" aria-label="مفضلة"><svg width="19" height="19" style="color:${favs.includes(x.id)?'#e0245e':'#62767c'};fill:${favs.includes(x.id)?'#e0245e':'none'}"><use href="#i-heart"/></svg></button></div>
+ return `<article class="card pc"><div class="img">${im}<span class="tag">${rent?"للإيجار":"للبيع"}</span>${isNew(x)?'<span class="tag" style="right:auto;left:56px;background:#e0245e;color:#fff">جديد</span>':""}<button class="heart" onclick="tf('${x.id}')" aria-label="مفضلة"><svg width="19" height="19" style="color:${favs.includes(x.id)?'#e0245e':'#62767c'};fill:${favs.includes(x.id)?'#e0245e':'none'}"><use href="#i-heart"/></svg></button></div>
  <div class="bd"><div class="pr">${fmt(x.price)} ﷼ <small>${rent?"/ سنة":""}</small></div><h3>${x.title||x.type}</h3>
  <div class="meta"><span><svg width="16" height="16"><use href="#i-pin"/></svg>${x.district||"نجران"}</span>${x.area?`<span><svg width="16" height="16"><use href="#i-area"/></svg>${x.area} م²</span>`:""}${x.rooms?`<span><svg width="16" height="16"><use href="#i-bed"/></svg>${x.rooms} غرف</span>`:""}${pm&&!rent?`<span>${fmt(pm)} ﷼/م²</span>`:""}</div>
  ${x.note?`<p style="font-size:14px;color:var(--mu);margin-bottom:10px">${x.note}</p>`:""}
  <div class="acts"><a class="btn wa" target="_blank" href="${wa("أستفسر عن: "+(x.title||x.type)+" - "+x.district+" - "+fmt(x.price)+" ريال (رقم "+x.id+")")}"><svg width="18" height="18"><use href="#i-wa"/></svg>استفسر واتساب</a>
+ <a class="btn gold s" target="_blank" href="${wa("ابغى أعاين هذا العقار: "+(x.title||x.type)+" - "+x.district+" (رقم "+x.id+"). متى يناسبكم؟")}">اطلب معاينة</a>
  <a class="btn o s" target="_blank" href="${x.map||("https://www.google.com/maps/search/"+encodeURIComponent((x.district||"")+" نجران"))}"><svg width="16" height="16"><use href="#i-pin"/></svg>الخريطة</a>
  <a class="btn o s" href="tel:0506037875"><svg width="16" height="16"><use href="#i-phone"/></svg>اتصال</a>
  <button class="btn o s" onclick="sh('${x.id}')"><svg width="16" height="16"><use href="#i-share"/></svg></button>
@@ -301,13 +317,18 @@ function runNL(scroll){const raw=$("nl").value.trim();purpose="";$("ft").value="
  if(o.max)$("fm").value=o.max;
  const bits=[o.min?"من "+fmt(o.min)+" ﷼":"",o.purpose==="إيجار"?"إيجار":o.purpose==="بيع"?"شراء":"",o.type,o.district?"حي "+o.district:"",o.max?"حتى "+fmt(o.max)+" ﷼":"",o.rooms?o.rooms+" غرف":"",o.area?"حوالي "+o.area+" م²":""].filter(Boolean);
  const r=$("nlr");r.style.display="block";r.innerHTML=bits.length?"فهمت طلبك: <b>"+bits.join(" · ")+"</b>":"أعرض لك كل العقارات المتاحة";
- render();if(scroll===true)document.getElementById("listings").scrollIntoView({behavior:"smooth"})}
+ if(scroll===true)saveRecent(raw);render();if(scroll===true)document.getElementById("listings").scrollIntoView({behavior:"smooth"})}
 $("nlgo").onclick=()=>runNL(true);$("nl").onkeydown=e=>{if(e.key==="Enter")runNL(true)};let nlt;$("nl").oninput=()=>{clearTimeout(nlt);nlt=setTimeout(()=>runNL(false),450)};
 document.querySelectorAll(".nlx .chip").forEach(c=>c.onclick=()=>{$("nl").value=c.dataset.q;runNL(true)});
+
+(function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const m=$("mic");m.style.display="grid";let rec;m.onclick=()=>{if(m.classList.contains("on")){rec&&rec.stop();return}rec=new SR();rec.lang="ar-SA";rec.interimResults=false;rec.onstart=()=>m.classList.add("on");rec.onend=()=>m.classList.remove("on");rec.onresult=e=>{$("nl").value=e.results[0][0].transcript;runNL(true)};rec.start()}})();
+function saveRecent(q){let r=JSON.parse(localStorage.getItem("rs")||"[]").filter(x=>x!==q);r.unshift(q);localStorage.setItem("rs",JSON.stringify(r.slice(0,3)));showRecent()}
+function showRecent(){const r=JSON.parse(localStorage.getItem("rs")||"[]");$("recent").innerHTML=r.map(q=>'<button class="chip" data-q="'+q.replace(/"/g,"")+'">🕘 '+q+'</button>').join("");$("recent").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("nl").value=c.dataset.q;runNL(true)})}
+showRecent();
 function sh(id){const x=L.find(y=>y.id===id);const t=(x.title||x.type)+" - "+x.district+" - "+fmt(x.price)+" ريال\n"+location.href.split("#")[0];if(navigator.share)navigator.share({text:t});else window.open("https://wa.me/?text="+encodeURIComponent(t))}
 $("wsend").onclick=()=>{location.href=wa(`طلب عقار:\nالاسم: ${$("wn").value}\nأبي: ${$("wp").value} ${$("wt").value}\nالحي: ${$("wd").value||"أي حي"}\nالميزانية: ${$("wb").value||"-"}\nالمساحة: ${$("wa").value||"-"}\nملاحظات: ${$("wnote").value||"-"}`)};
 $("sc").oninput=()=>{const v=+$("sc").value,f=$("sfee");f.style.display=v?"block":"none";f.innerHTML="العرض مجاني حالياً. بعد الإطلاق: عمولة 1% = <b>"+fmt(v*0.01)+"</b> ﷼ فقط بعد إتمام الصفقة"};
-$("ssend").onclick=()=>{location.href=wa(`عرض عقار:\nالاسم: ${$("sn").value}\n${$("sp").value} ${$("st").value}\nالحي: ${$("sd").value||"-"}\nالسعر: ${$("sc").value||"-"}\nالمساحة: ${$("sa").value||"-"}\nتفاصيل: ${$("snote").value||"-"}`)};
+$("ssend").onclick=()=>{location.href=wa(`عرض عقار:\n${$("sp").value} ${$("st").value}\nالحي: ${$("sd").value||"-"}\nالسعر: ${$("sc").value||"-"}${$("sneg").checked?" (قابل للتفاوض)":""}\nالمساحة: ${$("sa").value||"-"}\nالغرف: ${$("sr").value||"-"}\nالموقع: ${$("sloc").value||"-"}\nالاسم: ${$("sn").value||"-"}\nطريقة التواصل: ${$("spref").value}\nاخفاء رقمي: ${$("spriv").checked?"نعم":"لا"}\nوصف: ${$("snote").value||"-"}\n(سأرسل الصور بعد هذه الرسالة)`)};
 function calc(){const P=+$("cp").value,d=+$("cd").value/100,r=+$("cr").value/100,y=+$("cy").value;
  const loan=P*(1-d),tot=loan*(1+r*y),mo=y>0?tot/(y*12):0,tax=P*(+$("ctax").value/100),com=P*(+$("ccom").value/100);
  $("cres").innerHTML=`القسط الشهري التقريبي<div class="big">${fmt(mo)} ﷼</div>الدفعة الأولى: <b>${fmt(P*d)}</b> · التمويل: <b>${fmt(loan)}</b><br>إجمالي السداد: <b>${fmt(tot)}</b> (ربح ${fmt(tot-loan)})<br>ضريبة التصرف: <b>${fmt(tax)}</b> · عمولتنا: <b>${fmt(com)}</b><br>النقد المبدئي المطلوب: <b>${fmt(P*d+tax+com)}</b> ﷼`}

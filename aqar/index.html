@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عقار نجران | إيجار وشراء وبيع</title>
+<meta name="description" content="عقارات نجران للإيجار والشراء والبيع، مجاناً حالياً، مع حاسبة تمويل وقائمة فحص قبل الشراء.">
+<style>
+:root{--g:#0f6b4f;--g2:#0b4f3a;--bg:#f5f7f6;--c:#fff;--t:#1b2420;--m:#667a70;--l:#dfe7e3;--a:#c9a24b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--t);line-height:1.7}
+header{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;padding:28px 16px 22px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.9;font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--l);padding:8px;position:sticky;top:0;z-index:5}
+nav button{flex:1 0 auto;border:0;background:none;padding:9px 14px;border-radius:20px;font:inherit;color:var(--m);cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--g);color:#fff}
+main{max-width:900px;margin:0 auto;padding:14px}
+section{display:none}section.on{display:block}
+.card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--m);margin-bottom:3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--l);border-radius:10px;font:inherit;background:#fff}
+.btn{display:inline-block;background:var(--g);color:#fff;border:1px solid var(--g);border-radius:10px;padding:11px 18px;font:inherit;cursor:pointer;text-decoration:none}
+.btn.o{background:#fff;color:var(--g)}.btn.s{padding:7px 12px;font-size:14px;white-space:nowrap}
+.pill{display:inline-block;background:#e6f2ec;color:var(--g2);border-radius:12px;padding:1px 10px;font-size:13px;margin-left:4px}
+.price{font-size:20px;font-weight:700;color:var(--g2)}
+.res{background:#f0f7f3;border-radius:12px;padding:12px;margin-top:12px}
+.res b{color:var(--g2)}
+.empty{text-align:center;color:var(--m);padding:26px 10px}
+ul.chk{list-style:none;padding:0;margin:0}ul.chk li{padding:9px 0;border-bottom:1px solid var(--l)}
+ul.chk input{width:auto;margin-left:8px}
+.warn{background:#fff8e6;border:1px solid #f0dca0;border-radius:12px;padding:10px;font-size:14px}
+footer{text-align:center;color:var(--m);font-size:13px;padding:22px 12px 40px}
+.fab{position:fixed;bottom:16px;left:16px;background:#25d366;color:#fff;border-radius:30px;padding:12px 18px;text-decoration:none;box-shadow:0 4px 14px #0003;z-index:9}
+h2{font-size:19px;margin:6px 0 10px}
+</style>
+</head>
+<body>
+<header><h1>🏡 عقار نجران</h1><p>إيجار · شراء · بيع، توصل للعقار المناسب بسهولة</p><p style="margin-top:10px"><span style="background:var(--a);color:#1b2420;border-radius:20px;padding:5px 16px;font-weight:700">مجاني حالياً · وبعدها عمولة 1% فقط</span></p></header>
+<nav id="nav">
+<button data-s="list" class="on">العقارات</button>
+<button data-s="want">اطلب عقارك</button>
+<button data-s="sell">اعرض عقارك</button>
+<button data-s="calc">حاسبة التمويل</button>
+<button data-s="roi">شراء أو إيجار</button>
+<button data-s="check">فحص قبل الشراء</button>
+<button data-s="fav">المفضلة <span id="fc"></span></button>
+</nav>
+<main>
+
+<section id="list" class="on">
+<div class="card" style="padding:8px"><div style="display:flex;gap:6px;overflow-x:auto" id="seg">
+<button class="btn s" data-v="">الكل</button><button class="btn o s" data-v="بيع">🏠 شراء</button><button class="btn o s" data-v="إيجار">🔑 إيجار</button><button class="btn o s" onclick="document.querySelector('[data-s=sell]').click()">💰 أبيع / أأجّر</button></div>
+<div id="chips" style="display:flex;gap:6px;overflow-x:auto;margin-top:8px"></div></div>
+<div class="card"><div class="row">
+<div><label>الغرض</label><select id="fp"><option value="">الكل</option><option>بيع</option><option>إيجار</option></select></div>
+<div><label>النوع</label><select id="ft"><option value="">الكل</option><option>أرض</option><option>فيلا</option><option>شقة</option><option>دور</option><option>عمارة</option><option>محل</option><option>مزرعة</option><option>استراحة</option></select></div>
+<div><label>الحي</label><input id="fd" list="dl" placeholder="أي حي"></div>
+<div><label>أعلى سعر (ريال)</label><input id="fm" type="number" inputmode="numeric"></div>
+<div><label>ترتيب</label><select id="fs"><option value="new">الأحدث</option><option value="pa">الأرخص</option><option value="pd">الأغلى</option><option value="mp">أرخص سعر للمتر</option></select></div>
+</div>
+<datalist id="dl"><option>العريسة</option><option>الفهد</option><option>أبا السعود</option><option>الفيصلية</option><option>الشرفة</option></datalist></div>
+<div id="cmpbar" class="warn" style="display:none"></div>
+<div id="items"></div>
+</section>
+
+<section id="want">
+<div class="card"><h2>ما لقيت اللي يناسبك؟ قل لنا وش تبي</h2>
+<p style="color:var(--m);margin-top:0">تعبّي الطلب ويوصلني واتساب مباشرة، وأرجع لك إذا توفر شيء مطابق.</p>
+<div class="row">
+<div><label>الاسم</label><input id="wn"></div>
+<div><label>أبي</label><select id="wp"><option>شراء</option><option>إيجار</option></select></div>
+<div><label>نوع العقار</label><select id="wt"><option>أرض</option><option>فيلا</option><option>شقة</option><option>دور</option><option>عمارة</option><option>محل</option><option>مزرعة</option><option>استراحة</option></select></div>
+<div><label>الحي المفضل</label><input id="wd" list="dl"></div>
+<div><label>الميزانية (ريال)</label><input id="wb" type="number" inputmode="numeric"></div>
+<div><label>المساحة التقريبية (م²)</label><input id="wa" type="number" inputmode="numeric"></div>
+</div>
+<div style="margin-top:10px"><label>ملاحظات (عدد الغرف، شارع، واجهة...)</label><textarea id="wnote" rows="3"></textarea></div>
+<p><button class="btn" id="wsend">أرسل الطلب واتساب</button></p></div>
+</section>
+
+<section id="sell">
+<div class="card"><h2>تبي تبيع أو تأجر عقارك؟</h2>
+<p style="color:var(--m);margin-top:0">نعرضه ونوصله للمهتمين <b>مجاناً حالياً</b>. وبعد الإطلاق عمولتنا <b>1%</b> فقط من قيمة الصفقة (بعد إتمامها). عبّي بياناته وتوصلني واتساب.</p>
+<div class="row">
+<div><label>الاسم</label><input id="sn"></div>
+<div><label>أبي</label><select id="sp"><option>أبيع</option><option>أأجّر</option></select></div>
+<div><label>نوع العقار</label><select id="st"><option>أرض</option><option>فيلا</option><option>شقة</option><option>دور</option><option>عمارة</option><option>محل</option><option>مزرعة</option><option>استراحة</option></select></div>
+<div><label>الحي</label><input id="sd" list="dl"></div>
+<div><label>السعر المطلوب (ريال)</label><input id="sc" type="number" inputmode="numeric"></div>
+<div><label>المساحة (م²)</label><input id="sa" type="number" inputmode="numeric"></div>
+</div>
+<div style="margin-top:10px"><label>تفاصيل (غرف، واجهة، عرض الشارع، صك...)</label><textarea id="snote" rows="3"></textarea></div>
+<div id="sfee" class="res" style="display:none"></div>
+<p><button class="btn" id="ssend">أرسل واتساب</button></p></div>
+</section>
+
+<section id="calc">
+<div class="card"><h2>حاسبة القسط التقريبي</h2>
+<div class="row">
+<div><label>سعر العقار</label><input id="cp" type="number" inputmode="numeric" value="900000"></div>
+<div><label>الدفعة الأولى %</label><input id="cd" type="number" value="10"></div>
+<div><label>نسبة الربح السنوية %</label><input id="cr" type="number" step="0.01" value="5"></div>
+<div><label>المدة (سنة)</label><input id="cy" type="number" value="25"></div>
+<div><label>ضريبة التصرف العقاري %</label><input id="ctax" type="number" step="0.1" value="5"></div>
+<div><label>عمولتنا % (مجاناً حالياً)</label><input id="ccom" type="number" step="0.1" value="0"></div>
+</div>
+<div class="res" id="cres"></div>
+<p class="warn">الأرقام تقريبية وتعديلها بيدك. نسبة الربح والضريبة تختلف حسب الجهة والحالة، فتأكد منها قبل ما تلتزم.</p></div>
+</section>
+
+<section id="roi">
+<div class="card"><h2>أشتري ولا أستأجر؟</h2>
+<div class="row">
+<div><label>سعر الشراء</label><input id="rp" type="number" inputmode="numeric" value="900000"></div>
+<div><label>الإيجار السنوي لنفس العقار</label><input id="rr" type="number" inputmode="numeric" value="40000"></div>
+</div>
+<div class="res" id="rres"></div>
+<p style="color:var(--m);font-size:14px">العائد الإيجاري = الإيجار السنوي ÷ السعر. كل ما زاد، الشراء للاستثمار أحسن. ولو تبي تسكن، قارن القسط الشهري بالإيجار من حاسبة التمويل.</p></div>
+<div class="card"><h2>سعر المتر</h2>
+<div class="row"><div><label>السعر</label><input id="mp" type="number" inputmode="numeric"></div><div><label>المساحة م²</label><input id="ma" type="number" inputmode="numeric"></div></div>
+<div class="res" id="mres">أدخل السعر والمساحة</div></div>
+</section>
+
+<section id="check">
+<div class="card"><h2>قائمة فحص قبل الشراء</h2>
+<p style="color:var(--m);margin-top:0">علّم على اللي تأكدت منه. تنحفظ على جوالك.</p>
+<ul class="chk" id="cl"></ul>
+<p><button class="btn o s" id="cshare">شارك القائمة واتساب</button></p></div>
+</section>
+
+<section id="fav"><div id="favs"></div></section>
+</main>
+<footer>مجاني حالياً · عمولة 1% فقط مستقبلاً · للتواصل: <a href="tel:0506037875">0506037875</a><br>المعلومات والأدوات استرشادية وليست استشارة قانونية أو مالية.</footer>
+<a class="fab" id="wa" href="#">واتساب</a>
+<script>
+const PHONE="966506037875";
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("ar-SA-u-nu-latn");
+const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+$("wa").href=wa("السلام عليكم، أبي أستفسر عن عقار في نجران");
+let L=[],favs=JSON.parse(localStorage.getItem("fav")||"[]"),cmp=[];
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));
+ if(b.dataset.s==="fav")renderFav();});
+fetch("listings.json?"+Date.now()).then(r=>r.json()).then(d=>{L=d;render();renderFav()}).catch(()=>{render()});
+function card(x){const pm=x.area?x.price/x.area:0;
+ return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>${x.title||x.type}</b><div><span class="pill">${x.purpose}</span><span class="pill">${x.type}</span><span class="pill">${x.district||""}</span></div></div><div class="price">${fmt(x.price)} ﷼${x.purpose==="إيجار"?" / سنة":""}</div></div>
+ <div style="margin:6px 0;color:var(--m)">${x.area?x.area+" م²":""}${pm&&x.purpose==="بيع"?" · "+fmt(pm)+" ﷼ للمتر":""}${x.rooms?" · "+x.rooms+" غرف":""}</div>
+ ${x.note?`<div>${x.note}</div>`:""}
+ <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><a class="btn s" target="_blank" href="${wa("أستفسر عن: "+(x.title||x.type)+" - "+x.district+" - "+fmt(x.price)+" ريال (رقم "+x.id+")")}">استفسر</a>
+ <a class="btn o s" target="_blank" href="${x.map||("https://www.google.com/maps/search/"+encodeURIComponent((x.district||"")+" نجران"))}">📍 الخريطة</a>
+ <a class="btn o s" href="tel:0506037875">📞 اتصال</a>
+ <button class="btn o s" onclick="sh('${x.id}')">↗ شارك</button>
+ <button class="btn o s" onclick="tf('${x.id}')">${favs.includes(x.id)?"★ في المفضلة":"☆ أضف للمفضلة"}</button>
+ <button class="btn o s" onclick="tc('${x.id}')">${cmp.includes(x.id)?"✓ للمقارنة":"قارن"}</button></div></div>`}
+function render(){let r=L.filter(x=>(!$("fp").value||x.purpose===$("fp").value)&&(!$("ft").value||x.type===$("ft").value)&&(!$("fd").value||(x.district||"").includes($("fd").value))&&(!$("fm").value||x.price<=+$("fm").value));
+ const s=$("fs").value;r.sort((a,b)=>s==="pa"?a.price-b.price:s==="pd"?b.price-a.price:s==="mp"?(a.price/(a.area||1e9))-(b.price/(b.area||1e9)):(b.added||"").localeCompare(a.added||""));
+ $("items").innerHTML=r.length?r.map(card).join(""):`<div class="empty">ما فيه عقارات مطابقة الحين.<br>جرّب <a href="#" onclick="document.querySelector('[data-s=want]').click();return false">اطلب عقارك</a> ونرجع لك أول ما يتوفر.</div>`;
+ $("fc").textContent=favs.length?"("+favs.length+")":"";bar();}
+["fp","ft","fd","fm","fs"].forEach(i=>$(i).oninput=render);
+function tf(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem("fav",JSON.stringify(favs));render();renderFav()}
+function tc(id){cmp=cmp.includes(id)?cmp.filter(x=>x!==id):[...cmp,id].slice(-3);render()}
+function bar(){const b=$("cmpbar");if(cmp.length<2){b.style.display="none";return}
+ const rows=cmp.map(id=>L.find(x=>x.id===id)).filter(Boolean);
+ b.style.display="block";b.innerHTML="<b>مقارنة</b><table style='width:100%;text-align:center'><tr><td></td>"+rows.map(x=>"<td>"+(x.title||x.type)+"</td>").join("")+"</tr><tr><td>السعر</td>"+rows.map(x=>"<td>"+fmt(x.price)+"</td>").join("")+"</tr><tr><td>المساحة</td>"+rows.map(x=>"<td>"+(x.area||"-")+"</td>").join("")+"</tr><tr><td>سعر المتر</td>"+rows.map(x=>"<td>"+(x.area?fmt(x.price/x.area):"-")+"</td>").join("")+"</tr><tr><td>الحي</td>"+rows.map(x=>"<td>"+(x.district||"-")+"</td>").join("")+"</tr></table>";}
+function renderFav(){const r=L.filter(x=>favs.includes(x.id));$("favs").innerHTML=r.length?r.map(card).join(""):'<div class="empty">ما أضفت شيء للمفضلة بعد.</div>'}
+$("wsend").onclick=()=>{const t=`طلب عقار:\nالاسم: ${$("wn").value}\nأبي: ${$("wp").value} ${$("wt").value}\nالحي: ${$("wd").value||"أي حي"}\nالميزانية: ${$("wb").value||"-"}\nالمساحة: ${$("wa").value||"-"}\nملاحظات: ${$("wnote").value||"-"}`;location.href=wa(t)};
+$("sc").oninput=()=>{const v=+$("sc").value,f=$("sfee");f.style.display=v?"block":"none";f.innerHTML="العرض مجاني حالياً. وبعد الإطلاق: عمولة 1% = <b>"+fmt(v*0.01)+"</b> ﷼ فقط بعد إتمام الصفقة"};
+$("ssend").onclick=()=>{const t=`عرض عقار:\nالاسم: ${$("sn").value}\n${$("sp").value} ${$("st").value}\nالحي: ${$("sd").value||"-"}\nالسعر: ${$("sc").value||"-"}\nالمساحة: ${$("sa").value||"-"}\nتفاصيل: ${$("snote").value||"-"}`;location.href=wa(t)};
+document.querySelectorAll("#seg button[data-v]").forEach(b=>b.onclick=()=>{$("fp").value=b.dataset.v||"";document.querySelectorAll("#seg button[data-v]").forEach(x=>x.className="btn s"+(x===b?"":" o"));render()});
+["أرض","فيلا","شقة","دور","عمارة","محل","مزرعة","استراحة"].forEach(t=>{const c=document.createElement("button");c.className="btn o s";c.textContent=t;c.onclick=()=>{$("ft").value=$("ft").value===t?"":t;[...$("chips").children].forEach(k=>k.className="btn s"+(k.textContent===$("ft").value?"":" o"));render()};$("chips").appendChild(c)});
+function sh(id){const x=L.find(y=>y.id===id);const t=(x.title||x.type)+" - "+x.district+" - "+fmt(x.price)+" ريال\n"+location.href.split("#")[0];if(navigator.share)navigator.share({text:t});else window.open("https://wa.me/?text="+encodeURIComponent(t))}
+function calc(){const P=+$("cp").value,d=+$("cd").value/100,r=+$("cr").value/100,y=+$("cy").value;
+ const loan=P*(1-d),tot=loan*(1+r*y),mo=y>0?tot/(y*12):0;const tax=P*(+$("ctax").value/100),com=P*(+$("ccom").value/100);
+ $("cres").innerHTML=`الدفعة الأولى: <b>${fmt(P*d)}</b> ﷼<br>مبلغ التمويل: <b>${fmt(loan)}</b> ﷼<br>القسط الشهري التقريبي: <b>${fmt(mo)}</b> ﷼<br>إجمالي ما تسدده للتمويل: <b>${fmt(tot)}</b> ﷼ (ربح ${fmt(tot-loan)})<br>ضريبة التصرف: <b>${fmt(tax)}</b> ﷼ · عمولتنا: <b>${fmt(com)}</b> ﷼<br>تحتاج نقد مبدئيًا: <b>${fmt(P*d+tax+com)}</b> ﷼`}
+["cp","cd","cr","cy","ctax","ccom"].forEach(i=>$(i).oninput=calc);calc();
+function roi(){const p=+$("rp").value,r=+$("rr").value;$("rres").innerHTML=p&&r?`العائد الإيجاري السنوي: <b>${(r/p*100).toFixed(1)}%</b><br>يرجع لك سعر العقار بالإيجار خلال: <b>${(p/r).toFixed(1)}</b> سنة`:"أدخل القيم"}
+["rp","rr"].forEach(i=>$(i).oninput=roi);roi();
+function mp(){const p=+$("mp").value,a=+$("ma").value;$("mres").innerHTML=p&&a?`سعر المتر: <b>${fmt(p/a)}</b> ﷼`:"أدخل السعر والمساحة"}
+["mp","ma"].forEach(i=>$(i).oninput=mp);
+const CK=["الصك: تأكد أنه إلكتروني وأن اسم البائع مطابق لهويته","استعلم عن الصك من الهيئة العامة للعقار ومن وزارة العدل (بيان الصك)","تأكد من خلو العقار من الرهن أو المنع أو الحجز","طابق حدود وأطوال وموقع الأرض أو العقار على الطبيعة مع الصك والكروكي","اسأل عن رخصة البناء وهل البناء مطابق للمخطط","اسأل عن الخدمات: كهرباء، مياه، صرف، سفلتة","تأكد من وجود وكالة سارية إن كان البائع وكيل","قارن سعر المتر بعقارات مجاورة قبل التفاوض","لا تدفع عربون إلا بعقد أو إيصال مكتوب يوضح الشروط","للإيجار: وثّق العقد في منصة إيجار"];
+const ck=JSON.parse(localStorage.getItem("ck")||"[]");
+$("cl").innerHTML=CK.map((t,i)=>`<li><label style="display:flex;color:var(--t);font-size:15px"><input type="checkbox" data-i="${i}" ${ck.includes(i)?"checked":""}>${t}</label></li>`).join("");
+$("cl").onchange=()=>{localStorage.setItem("ck",JSON.stringify([...document.querySelectorAll("#cl input:checked")].map(x=>+x.dataset.i)))};
+$("cshare").onclick=()=>{window.open("https://wa.me/?text="+encodeURIComponent("قائمة فحص قبل شراء عقار:\n"+CK.map((t,i)=>(i+1)+". "+t).join("\n")))};
+</script>
+</body>
+</html>

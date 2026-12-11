@@ -9,8 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" integrity="sha384-02yn80EH0cF+s23taAmuhEZ04p3CTbQvV0QZMr2reUxajpfvcLNKlzsPkZwx14mf" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.min.js" integrity="sha384-i8Oh0yZlzS/sbVos9K6VedjNseh6fv4zflVe2W/cs4lIXNGq3A2kzAc2dKlSbLc6" crossorigin="anonymous" defer></script>
 <style>
 :root{--ink:#0a2f35;--ink2:#134650;--teal:#0e7c7b;--gold:#c8a45c;--gold2:#e6c97f;--bg:#f4f6f5;--card:#fff;--tx:#17262b;--mu:#62767c;--ln:#e3eaea;--r:18px;--sh:0 10px 30px rgba(10,47,53,.10)}
 *{box-sizing:border-box;margin:0}
@@ -120,8 +118,9 @@ footer b{color:#fff;font-size:18px}
 .m360tabs button.on{background:var(--gold);border-color:var(--gold);color:#241a05;font-weight:700}
 .m360x{border:0;background:#134650;color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
 .m360view{flex:1;min-height:0;position:relative;background:#000}
-.m360view iframe{width:100%;height:100%;border:0}
-.pnlm{width:100%;height:100%}
+.sphere360{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}.sphere360:active{cursor:grabbing}.sphere360:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+.sphereZoom{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:5px}.sphereZoom button{width:36px;height:36px;border:1px solid #cedddd;border-radius:8px;color:#0a2f35;background:#fff;font-size:21px;cursor:pointer}
+.sphereStatus{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;color:#fff;padding:15px}.sphereStatus a{text-decoration:underline}
 .tour-link{display:inline-block;margin-top:10px;color:var(--gold2);font-weight:700;text-decoration:underline;text-underline-offset:4px}#tours{scroll-margin-top:60px}
 @media(max-width:540px){.m360head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.m360tabs:not(:empty){grid-row:2;grid-column:1/-1}.m360tabs:empty{display:none}.m360x{grid-column:2;grid-row:1}}
 .m360hint{padding:8px 14px;color:#9fc3c3;font-size:12.5px;text-align:center;background:#0a2f35}
@@ -301,17 +300,19 @@ footer b{color:#fff;font-size:18px}
 <dialog class="modal360" id="t360" aria-labelledby="t360t"><div class="m360box">
 <div class="m360head"><b id="t360t">جولة 360°</b><div class="m360tabs" id="t360tabs"></div><button class="m360x" id="t360x" aria-label="إغلاق">✕</button></div>
 <div class="m360view" id="t360v"></div>
-<div class="m360hint">اسحب للفة حولك · الزوم بعجلة الماوس أو بأصبعين</div>
+<div class="m360hint">اسحب للفة حولك · كبّر أو صغّر بزرّي + و−</div>
 </div></dialog>
 <a class="fab" id="wa" href="#"><svg width="22" height="22"><use href="#i-wa"/></svg>تواصل معنا</a>
 
 <script>
 const PHONE="966506037875";
 const $=id=>document.getElementById(id);
+const storage={getItem(k){try{return window.localStorage.getItem(k)}catch{return null}},setItem(k,v){try{window.localStorage.setItem(k,v)}catch{}}};
+function storedList(k){try{const x=JSON.parse(storage.getItem(k)||"[]");return Array.isArray(x)?x:[]}catch{return []}}
 const fmt=n=>Math.round(n).toLocaleString("en-US");
 const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
 $("wa").href=$("cta").href=wa("السلام عليكم، أبي أستفسر عن عقار في نجران");
-let L=[],favs=JSON.parse(localStorage.getItem("fav")||"[]"),cmp=[],onlyFav=false,purpose="";
+let L=[],favs=storedList("fav"),cmp=[],onlyFav=false,purpose="";
 const PAL={"أرض":["#c9a86a","#8c6b34"],"فيلا":["#2a7f86","#0a3d46"],"شقة":["#4a6fa5","#1c3a63"],"دور":["#6a8f6e","#2f5a3a"],"محل":["#c97a5a","#7a3a22"],"مزرعة":["#7aa84a","#3a6320"],"استراحة":["#d49a4a","#8a5a14"]};
 function art(t){const c=PAL[t]||PAL["فيلا"];let s;
  if(t==="أرض")s='<path d="M0 150 L120 110 L260 135 L400 100 V200 H0Z" fill="#fff" opacity=".25"/><path d="M60 150h280M60 165h280" stroke="#fff" stroke-width="3" stroke-dasharray="14 10" opacity=".7"/>';
@@ -344,7 +345,7 @@ document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{purpose=b.dat
 ["أرض","فيلا","شقة","دور","محل","مزرعة","استراحة"].forEach(t=>{const c=document.createElement("button");c.className="chip";c.textContent=t;c.onclick=()=>{$("ft").value=$("ft").value===t?"":t;sync();render()};$("chips").appendChild(c)});
 function sync(){[...$("chips").children].forEach(k=>k.classList.toggle("on",k.textContent===$("ft").value))}
 $("favbtn").onclick=()=>{onlyFav=!onlyFav;$("favbtn").className="btn s "+(onlyFav?"":"o");render()};
-function tf(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem("fav",JSON.stringify(favs));render()}
+function tf(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];storage.setItem("fav",JSON.stringify(favs));render()}
 function tc(id){cmp=cmp.includes(id)?cmp.filter(x=>x!==id):[...cmp,id].slice(-3);render()}
 function bar(){const b=$("cmpbar");if(cmp.length<2){b.style.display="none";return}
  const rows=cmp.map(id=>L.find(x=>x.id===id)).filter(Boolean);b.style.display="block";
@@ -386,8 +387,8 @@ $("nlgo").onclick=()=>runNL(true);$("nl").onkeydown=e=>{if(e.key==="Enter")runNL
 document.querySelectorAll(".nlx .chip").forEach(c=>c.onclick=()=>{$("nl").value=c.dataset.q;runNL(true)});
 
 (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const m=$("mic");m.style.display="grid";let rec;m.onclick=()=>{if(m.classList.contains("on")){rec&&rec.stop();return}rec=new SR();rec.lang="ar-SA";rec.interimResults=false;rec.onstart=()=>m.classList.add("on");rec.onend=()=>m.classList.remove("on");rec.onresult=e=>{$("nl").value=e.results[0][0].transcript;runNL(true)};rec.start()}})();
-function saveRecent(q){let r=JSON.parse(localStorage.getItem("rs")||"[]").filter(x=>x!==q);r.unshift(q);localStorage.setItem("rs",JSON.stringify(r.slice(0,3)));showRecent()}
-function showRecent(){const r=JSON.parse(localStorage.getItem("rs")||"[]");$("recent").innerHTML=r.map(q=>'<button class="chip" data-q="'+q.replace(/"/g,"")+'">🕘 '+q+'</button>').join("");$("recent").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("nl").value=c.dataset.q;runNL(true)})}
+function saveRecent(q){let r=storedList("rs").filter(x=>x!==q);r.unshift(q);storage.setItem("rs",JSON.stringify(r.slice(0,3)));showRecent()}
+function showRecent(){const r=storedList("rs");$("recent").innerHTML=r.map(q=>'<button class="chip" data-q="'+q.replace(/"/g,"")+'">🕘 '+q+'</button>').join("");$("recent").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("nl").value=c.dataset.q;runNL(true)})}
 showRecent();
 function sh(id){const x=L.find(y=>y.id===id);const t=(x.title||x.type)+" - "+x.district+" - "+fmt(x.price)+" ريال\n"+location.href.split("#")[0];if(navigator.share)navigator.share({text:t});else window.open("https://wa.me/?text="+encodeURIComponent(t))}
 $("wsend").onclick=()=>{location.href=wa(`طلب عقار:\nالاسم: ${$("wn").value}\nأبي: ${$("wp").value} ${$("wt").value}\nالحي: ${$("wd").value||"أي حي"}\nالميزانية: ${$("wb").value||"-"}\nالمساحة: ${$("wa").value||"-"}\nملاحظات: ${$("wnote").value||"-"}`)};
@@ -404,9 +405,9 @@ function roi(){const p=+$("rp").value,r=+$("rr").value;$("rres").innerHTML=p&&r?
 function mp(){const p=+$("mp").value,a=+$("ma").value;$("mres").innerHTML=p&&a?`سعر المتر<div class="big">${fmt(p/a)} ﷼</div>`:"أدخل السعر والمساحة"}
 ["mp","ma"].forEach(i=>$(i).oninput=mp);
 const CK=["الصك: تأكد أنه إلكتروني وأن اسم البائع مطابق لهويته","استعلم عن الصك من الهيئة العامة للعقار ومن وزارة العدل (بيان الصك)","تأكد من خلو العقار من الرهن أو المنع أو الحجز","طابق حدود وأطوال وموقع العقار على الطبيعة مع الصك والكروكي","اسأل عن رخصة البناء وهل البناء مطابق للمخطط","اسأل عن الخدمات: كهرباء، مياه، صرف، سفلتة","تأكد من وجود وكالة سارية إن كان البائع وكيل","قارن سعر المتر بعقارات مجاورة قبل التفاوض","لا تدفع عربون إلا بعقد أو إيصال مكتوب يوضح الشروط","للإيجار: وثّق العقد في منصة إيجار"];
-const ck=JSON.parse(localStorage.getItem("ck")||"[]");
+const ck=storedList("ck");
 $("cl").innerHTML=CK.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${ck.includes(i)?"checked":""}>${t}</label></li>`).join("");
-$("cl").onchange=()=>localStorage.setItem("ck",JSON.stringify([...document.querySelectorAll("#cl input:checked")].map(x=>+x.dataset.i)));
+$("cl").onchange=()=>storage.setItem("ck",JSON.stringify([...document.querySelectorAll("#cl input:checked")].map(x=>+x.dataset.i)));
 $("cshare").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("قائمة فحص قبل شراء عقار:\n"+CK.map((t,i)=>(i+1)+". "+t).join("\n")));
 /* Interior photo spheres attached to a listing as tours: [{label,src}] */
 let scenes360=[], viewer360=null, previousOverflow="", paint360=0;
@@ -424,20 +425,54 @@ function openTour(x,demo){
  const tabs=$("t360tabs"); tabs.replaceChildren();
  if(scenes360.length>1)scenes360.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.textContent=t.label||("غرفة "+(i+1));b.onclick=()=>showTour(i);tabs.append(b)});
  previousOverflow=document.body.style.overflow;document.body.style.overflow="hidden";
- dialog360.classList.add("open");dialog360.showModal(); showTour(0);
+ dialog360.classList.add("open");if(typeof dialog360.showModal==="function")dialog360.showModal();else dialog360.setAttribute("open","");showTour(0);
+}
+function sphere360(host,src){
+ let stopped=false,task=0,loaded=false,texture,tw,th,pixels,iw=0,ih=0,yaw=0,pitch=0,fov=Math.PI/2;
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{alpha:false});canvas.className="sphere360";canvas.tabIndex=0;canvas.setAttribute("aria-label","مشهد كروي. استخدم الأسهم أو اسحب لتدوير المشهد.");host.append(canvas);
+ const status=document.createElement("div");status.className="sphereStatus";status.setAttribute("role","status");status.textContent="جاري تحميل الجولة…";host.append(status);
+ const zoom=document.createElement("div");zoom.className="sphereZoom";zoom.hidden=true;zoom.style.display="none";host.append(zoom);
+ const clamp=(n,a,b)=>Math.min(Math.max(n,a),b);
+ function draw(){task=0;if(!texture||stopped)return;
+  const cw=host.clientWidth,ch=host.clientHeight;if(!cw||!ch)return;
+  const scale=Math.min(1,480/Math.max(cw,ch)),w=Math.max(1,Math.round(cw*scale)),h=Math.max(1,Math.round(ch*scale));
+  if(w!==iw||h!==ih){canvas.width=iw=w;canvas.height=ih=h;pixels=ctx.createImageData(w,h)}
+  const out=pixels.data,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),step=2*Math.tan(fov/2)/w;
+  const tau=Math.PI*2;
+  for(let y=0,j=0;y<h;y++){
+   const vy=(h*.5-y-.5)*step,dy=vy*cp+sp,dz=cp-vy*sp;
+   for(let x=0;x<w;x++,j+=4){const vx=(x+.5-w*.5)*step,dx=vx*cy+dz*sy,z=dz*cy-vx*sy;
+    const u=((Math.atan2(dx,z)/tau+.5)*tw|0)%tw,v=clamp((.5-Math.atan2(dy,Math.sqrt(vx*vx+dz*dz))/Math.PI)*th|0,0,th-1),k=(v*tw+u)*4;
+    out[j]=texture[k];out[j+1]=texture[k+1];out[j+2]=texture[k+2];out[j+3]=255;
+   }
+  }
+  ctx.putImageData(pixels,0,0);
+ }
+ function schedule(){if(!task&&!stopped)task=requestAnimationFrame(draw)}
+ function rotate(x,y){yaw=(yaw+x)%(2*Math.PI);pitch=clamp(pitch+y,-1.49,1.49);schedule()}
+ function magnify(r){fov=clamp(fov*r,.44,2.08);schedule()}
+ [["+","تكبير",.82],["−","تصغير",1/.82]].forEach(([label,aria,r])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",aria);b.onclick=()=>magnify(r);zoom.append(b)});
+ let last=null; const track=new Map();
+ function moment(){const [a,b]=Array.from(track.values());return b?[Math.hypot(a.x-b.x,a.y-b.y),true]:a?[a.x,a.y]:null}
+ canvas.onpointerdown=e=>{if(!loaded||e.button>0)return;canvas.setPointerCapture(e.pointerId);track.set(e.pointerId,{x:e.clientX,y:e.clientY});last=moment()};
+ canvas.onpointermove=e=>{if(!track.has(e.pointerId))return;const before=last;track.set(e.pointerId,{x:e.clientX,y:e.clientY});last=moment();if(!before||!last)return; if(track.size===1){const k=fov/Math.max(1,canvas.clientWidth);rotate((before[0]-last[0])*k,(last[1]-before[1])*k)}else if(last[0]>5)magnify(before[0]/last[0]);};
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{track.delete(e.pointerId);last=moment()};
+ canvas.addEventListener("wheel",e=>{if(loaded){e.preventDefault();magnify(e.deltaY>0?1.12:.89)}},{passive:false});
+ canvas.onkeydown=e=>{const dirs={ArrowLeft:[-.14,0],ArrowRight:[.14,0],ArrowUp:[0,.14],ArrowDown:[0,-.14]};if(dirs[e.key]){e.preventDefault();rotate(...dirs[e.key])}else if(e.key==="+"||e.key==="-"){e.preventDefault();magnify(e.key==="+"?.82:1/.82)}};
+ const size=typeof ResizeObserver==="function"?new ResizeObserver(schedule):null;size?.observe(host);window.addEventListener("resize",schedule);
+ const photo=new Image();
+ function failure(){if(stopped)return;status.textContent="تعذّر تحميل الجولة. جرّب فتح الصورة مباشرة.";const link=document.createElement("a");link.textContent="فتح الصورة";link.href=src;link.target="_blank";link.rel="noopener";status.append(link)}
+ photo.onload=()=>{if(stopped)return;try{if(!ctx)throw Error();tw=Math.min(2048,photo.naturalWidth);th=Math.max(1,Math.round(photo.naturalHeight*tw/photo.naturalWidth));const tmp=document.createElement("canvas");tmp.width=tw;tmp.height=th;const c=tmp.getContext("2d",{willReadFrequently:true});c.drawImage(photo,0,0,tw,th);texture=c.getImageData(0,0,tw,th).data;loaded=true;status.remove();zoom.hidden=false;zoom.style.display="";schedule();}catch{failure()}};
+ photo.onerror=failure;photo.src=src;
+ return {destroy(){stopped=true;size?.disconnect();window.removeEventListener("resize",schedule);cancelAnimationFrame(task);photo.onload=photo.onerror=null},isLoaded:()=>loaded,getYaw:()=>yaw*180/Math.PI};
 }
 function showTour(i){
  const mark=++paint360;
  Array.from($("t360tabs").children).forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-pressed",String(j===i))});
  const v=$("t360v");if(viewer360){viewer360.destroy();viewer360=null}v.replaceChildren();
- const d=document.createElement("div");d.className="pnlm";d.setAttribute("dir","ltr");v.append(d);
- const status=document.createElement("p");status.style.cssText="color:#d6e3e1;padding:20px;text-align:center;position:absolute;inset:0;pointer-events:none";status.setAttribute("role","status");status.textContent="جاري تحميل الجولة…";v.append(status);
- function show(){if(!dialog360.open||mark!==paint360)return;
-  try{if(!window.pannellum)throw Error();viewer360=pannellum.viewer(d,{type:"equirectangular",panorama:scenes360[i].src,autoLoad:true,compass:false,hfov:94,mouseZoom:true,escapeHTML:true,strings:{loadingLabel:"جاري التحميل…",noWebGL:"جهازك لا يدعم عرض الجولة ثلاثية الأبعاد.",fileAccessError:"تعذّر تحميل صورة الجولة.",genericWebGLError:"تعذّر تشغيل عارض الجولة.",textureSizeError:"صورة الجولة أكبر من الحد الذي يدعمه جهازك."}});viewer360.on("load",()=>status.remove());viewer360.on("error",()=>status.remove());}
-  catch{status.textContent="ما قدرنا نفتح الجولة في هذا المتصفح."}}
- if(document.readyState==="loading"||document.readyState==="interactive"&&!window.pannellum)window.addEventListener("DOMContentLoaded",show,{once:true});else show();
+ viewer360=sphere360(v,scenes360[i].src);
 }
-function closeTour(){if(dialog360.open)dialog360.close()}
+function closeTour(){if(!dialog360.open)return;if(typeof dialog360.close==="function")dialog360.close();else{dialog360.removeAttribute("open");dialog360.dispatchEvent(new Event("close"))}}
 dialog360.addEventListener("close",()=>{paint360++;dialog360.classList.remove("open");document.body.style.overflow=previousOverflow;if(viewer360){viewer360.destroy();viewer360=null}$("t360v").replaceChildren()});
 $("t360x").onclick=closeTour;dialog360.onclick=e=>{if(e.target===dialog360)closeTour()};
 $("items").addEventListener("click",e=>{const b=e.target.closest("[data-open-tour]");if(b)openTour(L[Number(b.dataset.openTour)])});

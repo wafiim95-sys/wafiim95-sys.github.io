@@ -202,6 +202,7 @@ footer b{color:#fff;font-size:18px}
 <section class="blk" id="tours">
 <div class="sh"><div><h2>جولات داخلية 360°</h2><p>لفّ داخل الغرف والصالة من جوالك قبل ما تروح للمعاينة</p></div></div>
 <div class="two">
+<div class="card form" id="published-tours" hidden><h3>جولات منشورة</h3><p class="sub">افتح الجولة واسحب بإصبعك عشان تلف داخل المكان.</p><div id="published-items" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
 <div class="card form"><h3>للزائر: جرّبها بنفسك</h3><p class="sub">افتح زر «جولة 360°» في بطاقة العقار، واختر الغرفة اللي تبي تشوفها. هذا نموذج توضيحي، مو عقار معروض.</p>
 <p><button class="btn gold" id="demotour" style="width:100%"><svg width="18" height="18"><use href="#i-360"/></svg>جرّب جولة 360° الآن</button></p>
 <p style="margin-top:10px;color:var(--mu);font-size:13.5px">اسحب بإصبعك أو بالماوس عشان تلف داخل الغرفة.</p></div>
@@ -419,6 +420,16 @@ function tourScenes(x){
    return [{label:typeof t.label==="string"?t.label.slice(0,60):"",src:u.href}];}catch{return [];}
  });
 }
+const PUBLISHED_TOURS_ORIGIN="https://aqar-najran-owner-camera.pages.dev";
+async function loadPublishedTours(){
+ const box=$("published-tours"),items=$("published-items");
+ try{const r=await fetch(PUBLISHED_TOURS_ORIGIN+"/public/tours",{credentials:"omit",cache:"no-store"});if(!r.ok)return;
+  const result=await r.json(),tours=Array.isArray(result.tours)?result.tours:[];const seen=new Set();
+  const ids=tours.slice(0,50).map(t=>t?.id).filter(id=>{if(typeof id!=="string"||! /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)||seen.has(id))return false;seen.add(id);return true});
+  items.replaceChildren();ids.forEach((id,i)=>{const title="جولة "+(i+1),b=document.createElement("button");b.className="btn gold";b.type="button";b.textContent=title+" · 360°";b.onclick=()=>openTour({title},[{label:title,src:PUBLISHED_TOURS_ORIGIN+"/public/tours/"+id+".jpg"}]);items.append(b)});box.hidden=!ids.length;
+ }catch{box.hidden=true;}
+}
+loadPublishedTours();
 function openTour(x,demo){
  scenes360=demo||tourScenes(x); if(!scenes360.length||dialog360.open)return;
  $("t360t").textContent=x?("جولة 360° · "+(x.title||x.type)):"نموذج توضيحي · غرفة الجلوس";
@@ -461,6 +472,7 @@ function sphere360(host,src){
  canvas.onkeydown=e=>{const dirs={ArrowLeft:[-.14,0],ArrowRight:[.14,0],ArrowUp:[0,.14],ArrowDown:[0,-.14]};if(dirs[e.key]){e.preventDefault();rotate(...dirs[e.key])}else if(e.key==="+"||e.key==="-"){e.preventDefault();magnify(e.key==="+"?.82:1/.82)}};
  const size=typeof ResizeObserver==="function"?new ResizeObserver(schedule):null;size?.observe(host);window.addEventListener("resize",schedule);
  const photo=new Image();
+ if(src.startsWith(PUBLISHED_TOURS_ORIGIN+"/"))photo.crossOrigin="anonymous";
  function failure(){if(stopped)return;status.textContent="تعذّر تحميل الجولة. جرّب فتح الصورة مباشرة.";const link=document.createElement("a");link.textContent="فتح الصورة";link.href=src;link.target="_blank";link.rel="noopener";status.append(link)}
  photo.onload=()=>{if(stopped)return;try{if(!ctx)throw Error();tw=Math.min(2048,photo.naturalWidth);th=Math.max(1,Math.round(photo.naturalHeight*tw/photo.naturalWidth));const tmp=document.createElement("canvas");tmp.width=tw;tmp.height=th;const c=tmp.getContext("2d",{willReadFrequently:true});c.drawImage(photo,0,0,tw,th);texture=c.getImageData(0,0,tw,th).data;loaded=true;status.remove();zoom.hidden=false;zoom.style.display="";schedule();}catch{failure()}};
  photo.onerror=failure;photo.src=src;

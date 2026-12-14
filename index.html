@@ -178,11 +178,11 @@ filters.hidden=false;search.addEventListener('input',render);render();
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y+scrollY,left:r.left,right:r.right,top:r.top+scrollY,bottom:r.bottom+scrollY,width:r.width}};
  function draw(){
-  const b=rect(book),h=rect(hero),g=rect(grid),f=rect(filters),button=filters.querySelector('[aria-pressed=true]');if(!button)return;
-  const a=rect(button),left=Math.max(6,g.left-6),start=b.left+12,top=b.bottom-9,lane=Math.max(h.bottom+3,top+12),y=g.top+1;
+  const b=rect(book),g=rect(grid),f=rect(filters),button=filters.querySelector('[aria-pressed=true]');if(!button)return;
+  const a=rect(button),left=Math.max(6,g.left-6),start=b.left+12,top=b.bottom-9,y=g.top+1;
   tabAvailable=(a.right>=f.left+8&&a.left<=f.right-8);
   const target=clamp(a.left+a.width/2,f.left+9,f.right-9),markerY=Math.min(y-14,a.bottom+1);
-  const d=`M${start},${top} C${start-1},${top+9} ${start-6},${lane} ${start-24},${lane} H${left+12} Q${left},${lane} ${left},${lane+11} V${y-13} Q${left},${y} ${left+13},${y} H${target-11} Q${target},${y} ${target},${y-7} V${markerY+3}`;
+  const d=`M${start},${top} C${start-3},${top+9} ${start-7},${top+10} ${start-13},${top+10} H${left+10} Q${left},${top+10} ${left},${top+20} V${y-13} Q${left},${y} ${left+13},${y} H${target-11} Q${target},${y} ${target},${y-7} V${markerY+3}`;
   svg.setAttribute('width',document.documentElement.clientWidth);svg.setAttribute('height',Math.ceil(y+3));
   for(const p of paths)p.setAttribute('d',d);length=paths[1].getTotalLength();end=Math.max(85,Math.min(142,(y-top)*.74));
   tab.style.left=(target-5)+'px';tab.style.top=markerY+'px';update();
@@ -306,10 +306,5 @@ filters.hidden=false;search.addEventListener('input',render);render();
  },true);
  function glow(){frame=0;const spread=42+15*Math.sin(scrollY/520);lamp.style.setProperty('--lamp-y',(reduce.matches?38:spread.toFixed(1))+'%')}
  addEventListener('scroll',()=>{if(!frame&&document.documentElement.dataset.reading==='night'&&!reduce.matches)frame=requestAnimationFrame(glow)},{passive:true});reduce.addEventListener('change',glow);glow();
- const clocks=new Map();const restore=()=>{for(const [el,item] of clocks){cancelAnimationFrame(item.id);el.textContent=item.text;el.removeAttribute('aria-label')}clocks.clear()};
- if('IntersectionObserver'in window){const observer=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;observer.unobserve(e.target);if(reduce.matches)continue;
-  const el=e.target,text=el.textContent,end=Number(text);if(!Number.isInteger(end)||end<1)continue;const first=performance.now();const label=document.createElement('span');label.setAttribute('aria-hidden','true');el.replaceChildren(label);
-  const tick=now=>{if(reduce.matches||now-first>=1600){el.textContent=text;clocks.delete(el);return}label.textContent=String(Math.min(end,Math.floor(end*Math.max(0,(now-first)/1600)))).padStart(2,'0');clocks.set(el,{id:requestAnimationFrame(tick),text})};clocks.set(el,{id:requestAnimationFrame(tick),text});
- }},{threshold:.65});document.querySelectorAll('.card .folio').forEach(el=>observer.observe(el));reduce.addEventListener('change',()=>{if(reduce.matches)restore()});addEventListener('beforeprint',restore)}
 })();
 </script></body></html>

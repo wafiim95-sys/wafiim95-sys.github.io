@@ -82,7 +82,7 @@ html[data-reading=night]{color-scheme:dark;--bg:#221e19;--white:#2c251d;--ink:#f
 [data-reading=night] .daily-faaida h2,[data-reading=night] .daily-faaida blockquote,[data-reading=night] .daily-faaida>a{color:#efdbad}
 .print-index{vertical-align:middle;font:600 10px/1.25 'IBM Plex Sans Arabic',sans-serif;padding:3px 5px;border:1px solid var(--line);border-radius:5px;color:var(--pine);background:var(--white);cursor:pointer}
 .card .share-course{margin:1px 0 2px}.card .share-course summary{color:var(--course-ink,var(--pine));min-height:23px}.share-options{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0}.share-options a{color:var(--course-ink,var(--pine));font-size:11px;text-underline-offset:2px}.card:target{box-shadow:inset 0 0 0 2px #a4834f;scroll-margin-block-start:18px}
-.card h3{font-family:Amiri,serif;font-weight:700;font-size:18px;line-height:1.45}.card h3.title-written{animation:title-ink .42s cubic-bezier(.18,.72,.3,1) both}@keyframes title-ink{from{clip-path:inset(0 0 0 100%);opacity:.7}to{clip-path:inset(0);opacity:1}}
+.card h3{font-family:Amiri,serif;font-weight:700;font-size:18px;line-height:1.45}.card h3.title-written{animation:title-ink 2.4s linear both}@keyframes title-ink{from{clip-path:inset(0 0 0 100%);opacity:.7}to{clip-path:inset(0);opacity:1}}
 @media(min-width:680px){.card h3{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.card h3.title-written{animation:none}}
 @page{size:A4 portrait;margin:15mm}
@@ -277,10 +277,14 @@ filters.hidden=false;search.addEventListener('input',render);render();
 </script><script>
 (()=>{
  const list=[
-  ['﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾','من سورة المجادلة، الآية ١١','https://quran.com/58/11'],
-  ['«مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ»','من حديث في صحيح البخاري (٧١)','https://sunnah.com/bukhari:71'],
-  ['﴿قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾','من سورة الزمر، الآية ٩','https://quran.com/39/9'],
-  ['«وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ»','من حديث في صحيح مسلم (٢٦٩٩)','https://sunnah.com/muslim:2699a']
+  ['عقيدة: الإيمان ستة أركان؛ قال ﷺ: «أَنْ تُؤْمِنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ»','حديث جبريل، رواه مسلم (٨)','https://sunnah.com/muslim:8e'],
+  ['تصحيح حديث: «طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ» حديث صحيح؛ أخرجه ابن ماجه (٢٢٤) وصححه الألباني','صحيح الجامع (٣٩١٤)','https://dorar.net/h/rzfegNbV'],
+  ['فقه: السواك سنة مؤكدة؛ قال ﷺ: «لَوْلَا أَنْ أَشُقَّ عَلَى أُمَّتِي لَأَمَرْتُهُمْ بِالسِّوَاكِ مَعَ كُلِّ صَلَاةٍ»','متفق عليه، البخاري (٨٨٧) ومسلم (٢٥٢)','https://sunnah.com/bukhari:887'],
+  ['تضعيف حديث منتشر: «اطْلُبُوا الْعِلْمَ وَلَوْ بِالصِّينِ» لا يصح؛ قال الألباني: باطل','السلسلة الضعيفة (٤١٦)','https://dorar.net/h/Yx6dE0Zf'],
+  ['عقيدة: «بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ»','متفق عليه، البخاري (٨) ومسلم (١٦)','https://sunnah.com/bukhari:8'],
+  ['فقه: مَن أكل لحم الإبل يتوضأ؛ سُئل ﷺ: أأتوضأ من لحوم الإبل؟ قال: «نَعَمْ»','رواه مسلم (٣٦٠)','https://sunnah.com/muslim:360'],
+  ['تضعيف حديث منتشر: «اخْتِلَافُ أُمَّتِي رَحْمَةٌ» لا أصل له؛ حكم عليه الألباني بالوضع','ضعيف الجامع (٢٣٠)','https://dorar.net/h/28c1PTKz'],
+  ['تصحيح وتضعيف: المشهور «النَّظَافَةُ مِنَ الْإِيمَانِ» ليس بحديث، والثابت قوله ﷺ: «الطُّهُورُ شَطْرُ الْإِيمَانِ»','ابن عثيمين؛ والحديث رواه مسلم (٢٢٣)','https://old.binothaimeen.net/content/12936']
  ];const panel=document.querySelector('.daily-faaida'),dateFmt=new Intl.DateTimeFormat('en',{timeZone:'Asia/Riyadh',year:'numeric',month:'numeric',day:'numeric'}),base=Date.UTC(2026,11,14);let prior;
  function faaida(){const p=Object.fromEntries(dateFmt.formatToParts(new Date()).map(x=>[x.type,x.value])),date=Date.UTC(+p.year,+p.month-1,+p.day),n=(date-base)/86400000;if(n===prior)return;prior=n;const [text,source,href]=list[(n%list.length+list.length)%list.length];const a=panel.querySelector('a');panel.querySelector('blockquote').textContent=text;a.textContent=source;a.href=href;panel.hidden=false}
  faaida();setInterval(faaida,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)faaida()});

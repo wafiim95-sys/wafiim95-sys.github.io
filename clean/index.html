@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظّف حسابك — أداة مجانية لمسح الإعجابات والمحفوظات وإعادات النشر من تيك توك وإكس</title>
+<meta name="description" content="أداة مجانية تمسح إعجاباتك ومحفوظاتك وإعادات نشرك من تيك توك وإكس. تشتغل على جهازك أنت، بدون ما تعطي أحد دخولك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e14;--card:#131a26;--card2:#182130;--line:#243046;--text:#e8edf5;--dim:#9aa7bd;--tt:#25F4EE;--tt2:#FE2C55;--x:#1d9bf0;--warn:#f5b453;--ok:#3ddc97}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,sans-serif;line-height:1.9}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+header{text-align:center;padding:48px 0 32px}
+h1{font-size:clamp(28px,6vw,44px);font-weight:800;margin-bottom:12px}
+.grad{background:linear-gradient(90deg,var(--tt),var(--x));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:18px;max-width:560px;margin:0 auto}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:14px;font-weight:500}
+.badge b{color:var(--ok)}
+section{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px}
+h2{font-size:24px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+h2 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+h3{font-size:18px;font-weight:700;margin:22px 0 8px}
+p,li{color:var(--dim);font-size:16px}
+ol,ul{padding-right:22px;margin:8px 0}
+li{margin-bottom:6px}
+li b,p b{color:var(--text)}
+.steps{counter-reset:s;list-style:none;padding:0;margin-top:14px}
+.steps li{position:relative;padding:14px 52px 14px 14px;background:var(--card2);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;color:var(--text)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;right:12px;top:14px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--tt),var(--x));color:#04121a;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.toolbox{background:var(--card2);border:1px dashed var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.toolbox .lbl{font-weight:700;color:var(--text);margin-bottom:10px;display:block}
+a.bmk{display:inline-block;background:linear-gradient(135deg,var(--tt),var(--x));color:#04121a;font-weight:800;font-size:17px;padding:12px 26px;border-radius:12px;text-decoration:none;margin:4px 0}
+a.bmk.x{background:linear-gradient(135deg,var(--x),#7ab8f5)}
+.hint{font-size:14px;color:var(--warn);margin-top:8px}
+pre{direction:ltr;text-align:left;background:#0a0f18;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px;overflow-x:auto;font-size:12.5px;line-height:1.6;color:#a9c1de;max-height:280px;overflow-y:auto;position:relative}
+code{font-family:ui-monospace,'Cascadia Code',Menlo,Consolas,monospace}
+.copy{position:sticky;top:8px;float:left;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 14px;font-family:inherit;font-size:13px;cursor:pointer;z-index:2}
+.copy:hover{border-color:var(--x)}
+.warn-box{background:#2a2118;border:1px solid #5a4a2a;border-radius:14px;padding:16px 18px;margin-top:16px}
+.warn-box p{color:#e8cf9e}
+.warn-box b{color:var(--warn)}
+.phone{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.phone b{color:var(--tt)}
+footer{text-align:center;color:var(--dim);font-size:14px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.mono{direction:ltr;display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-family:ui-monospace,monospace;font-size:13px;color:var(--tt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>نظّف <span class="grad">حسابك</span> بنفسك</h1>
+  <p class="sub">أداة مجانية تمسح إعجاباتك ومحفوظاتك وإعادات نشرك من تيك توك وإكس — وتشتغل من متصفحك أنت، على جهازك أنت.</p>
+  <div class="badges">
+    <span class="badge"><b>✓</b> مجانية بالكامل</span>
+    <span class="badge"><b>✓</b> ما نأخذ دخولك أبدًا</span>
+    <span class="badge"><b>✓</b> الكود مكشوف تقرأه</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="dot" style="background:var(--ok)"></span>كيف تشتغل؟</h2>
+  <p>ما فيه تسجيل ولا تحميل برنامج ولا ربط حساب. الأداة عبارة عن كود صغير <b>تشغّله أنت</b> في متصفحك وأنت مسجل دخولك، فيقوم يضغط بدالك على كل مقطع ويشيل إعجابك أو حفظك أو إعادة نشرك، واحد واحد لين يخلص. حسابك ما يطلع من جهازك، ولا يمر على أي خادم.</p>
+  <p style="margin-top:8px">تحتاج <b>كمبيوتر</b> (ويندوز أو ماك) ومتصفح <b>كروم أو إيدج</b>. الجوال يصلح للقراءة فقط.</p>
+</section>
+
+<section>
+  <h2><span class="dot" style="background:linear-gradient(135deg,var(--tt),var(--tt2))"></span>تيك توك</h2>
+  <p>يمسح من حسابك: <b>الإعجابات</b> و<b>المحفوظات (المفضلة)</b> و<b>إعادات النشر</b> — كلها دفعة وحدة.</p>
+
+  <h3>الطريقة الأسهل: زر في المفضلة</h3>
+  <ol class="steps">
+    <li>أظهر شريط المفضلة في كروم بالضغط على <span class="mono">Ctrl+Shift+B</span> (في ماك <span class="mono">Cmd+Shift+B</span>).</li>
+    <li>اسحب الزر التالي إلى شريط المفضلة: <a class="bmk" href="javascript:%D8%B4%D8%BA%D9%91%D9%84%D9%87%20%D9%88%D8%A3%D9%86%D8%AA%20%D9%81%D9%8A%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%83%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%20%D9%88%D9%85%D8%B3%D8%AC%D9%84%20%D8%AF%D8%AE%D9%88%D9%84%D9%83.%20%D9%8A%D8%B4%D8%AA%D8%BA%D9%84%20%D8%B9%D9%84%D9%89%20%D8%AC%D9%87%D8%A7%D8%B2%D9%83%20%D9%81%D9%82%D8%B7%20%D9%88%D9%85%D8%A7%20%D9%8A%D8%B1%D8%B3%D9%84%20%D8%A3%D9%8A%20%D8%B4%D9%8A%D8%A1%20%D9%84%D8%A3%D9%8A%20%D8%AC%D9%87%D8%A9.%20%2A/%20%28async%20%28%29%20%3D%3E%20%7B%20const%20sleep%20%3D%20ms%20%3D%3E%20new%20Promise%28r%20%3D%3E%20setTimeout%28r%2C%20ms%29%29%3B%20const%20q%20%3D%20s%20%3D%3E%20document.querySelector%28s%29%3B%20const%20qa%20%3D%20s%20%3D%3E%20%5B...document.querySelectorAll%28s%29%5D%3B%20const%20log%20%3D%20%28...a%29%20%3D%3E%20console.log%28%27%25c%5B%D9%85%D9%86%D8%B8%D9%81%20%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83%5D%27%2C%20%27color%3A%2325F4EE%3Bfont-weight%3Abold%27%2C%20...a%29%3B%20%20if%20%28%21location.hostname.includes%28%27tiktok.com%27%29%29%20%7B%20alert%28%27%D8%B4%D8%BA%D9%91%D9%84%20%D8%A7%D9%84%D9%83%D9%88%D8%AF%20%D9%88%D8%A3%D9%86%D8%AA%20%D8%AF%D8%A7%D8%AE%D9%84%20%D9%85%D9%88%D9%82%D8%B9%20tiktok.com%27%29%3B%20return%3B%20%7D%20%20const%20SECTIONS%20%3D%20%5B%20%7B%20tab%3A%20%27liked-tab%27%2C%20%20%20%20%20item%3A%20%27user-liked-item%27%2C%20%20name%3A%20%27%D8%A7%D9%84%D8%A5%D8%B9%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA%27%20%7D%2C%20%7B%20tab%3A%20%27favorites-tab%27%2C%20item%3A%20%27favorites-item%27%2C%20%20%20name%3A%20%27%D8%A7%D9%84%D9%85%D8%AD%D9%81%D9%88%D8%B8%D8%A7%D8%AA%27%20%7D%2C%20%7B%20tab%3A%20%27repost-tab%27%2C%20%20%20%20item%3A%20%27user-repost-item%27%2C%20name%3A%20%27%D8%A5%D8%B9%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D8%B4%D8%B1%27%20%7D%2C%20%5D%3B%20const%20REPOSTED%20%3D%20/remove%7Cundo%7C%D8%A5%D8%B2%D8%A7%D9%84%D8%A9%7C%D8%A5%D8%B2%D8%A7%D9%84%D9%87%7C%D8%AD%D8%B0%D9%81%7C%D8%A5%D9%84%D8%BA%D8%A7%D8%A1%7C%D8%A7%D9%84%D8%BA%D8%A7%D8%A1%7C%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9/i%3B%20%20async%20function%20waitFor%28sel%2C%20tries%20%3D%2030%29%20%7B%20for%20%28let%20i%20%3D%200%3B%20i%20%3C%20tries%3B%20i%2B%2B%29%20%7B%20const%20e%20%3D%20q%28sel%29%3B%20if%20%28e%29%20return%20e%3B%20await%20sleep%28500%29%3B%20%7D%20return%20null%3B%20%7D%20%20async%20function%20collect%28item%29%20%7B%20let%20last%20%3D%20-1%2C%20stable%20%3D%200%3B%20while%20%28stable%20%3C%204%29%20%7B%20window.scrollTo%280%2C%20document.body.scrollHeight%29%3B%20await%20sleep%281600%29%3B%20const%20n%20%3D%20qa%28%60%5Bdata-e2e%3D%22%24%7Bitem%7D%22%5D%20a%5Bhref%2A%3D%22/video/%22%5D%60%29.length%3B%20if%20%28n%20%3D%3D%3D%20last%29%20%7B%20stable%2B%2B%3B%20%7D%20else%20%7B%20stable%20%3D%200%3B%20last%20%3D%20n%3B%20%7D%20%7D%20window.scrollTo%280%2C%200%29%3B%20await%20sleep%28800%29%3B%20return%20%5B...new%20Set%28qa%28%60%5Bdata-e2e%3D%22%24%7Bitem%7D%22%5D%20a%5Bhref%2A%3D%22/video/%22%5D%60%29.map%28a%20%3D%3E%20a.href.split%28%27%3F%27%29%5B0%5D%29%29%5D%3B%20%7D%20%20async%20function%20cleanOne%28tab%2C%20item%2C%20href%29%20%7B%20const%20a%20%3D%20qa%28%60%5Bdata-e2e%3D%22%24%7Bitem%7D%22%5D%20a%5Bhref%2A%3D%22/video/%22%5D%60%29.find%28x%20%3D%3E%20x.href.split%28%27%3F%27%29%5B0%5D%20%3D%3D%3D%20href%29%3B%20if%20%28%21a%29%20return%20%27missing%27%3B%20a.click%28%29%3B%20if%20%28%21await%20waitFor%28%27%5Bdata-e2e%3Dbrowse-close%5D%27%29%29%20return%20%27no-modal%27%3B%20await%20sleep%281500%29%3B%20let%20done%20%3D%20false%3B%20if%20%28tab%20%3D%3D%3D%20%27liked-tab%27%29%20%7B%20const%20b%20%3D%20q%28%27%5Bdata-e2e%3Dbrowse-like-icon%5D%27%29%3F.closest%28%27button%27%29%3B%20if%20%28b%20%26%26%20b.getAttribute%28%27aria-pressed%27%29%20%3D%3D%3D%20%27true%27%29%20%7B%20b.click%28%29%3B%20done%20%3D%20true%3B%20%7D%20%7D%20else%20if%20%28tab%20%3D%3D%3D%20%27favorites-tab%27%29%20%7B%20const%20p%20%3D%20q%28%27%5Bdata-e2e%3Dbrowse-favorite-icon%5D%20svg%20path%27%29%3B%20const%20b%20%3D%20q%28%27%5Bdata-e2e%3Dbrowse-favorite-icon%5D%27%29%3F.closest%28%27button%27%29%3B%20if%20%28b%20%26%26%20p%20%26%26%20p.getAttribute%28%27fill%27%29%20%3D%3D%3D%20%27%23FACE15%27%29%20%7B%20b.click%28%29%3B%20done%20%3D%20true%3B%20%7D%20%7D%20else%20%7B%20const%20r%20%3D%20q%28%27%5Bdata-e2e%3Dvideo-share-repost%5D%27%29%3B%20if%20%28r%20%26%26%20REPOSTED.test%28r.getAttribute%28%27aria-label%27%29%20%7C%7C%20%27%27%29%29%20%7B%20r.click%28%29%3B%20done%20%3D%20true%3B%20%7D%20%7D%20await%20sleep%281400%29%3B%20q%28%27%5Bdata-e2e%3Dbrowse-close%5D%27%29%3F.click%28%29%3B%20await%20sleep%28900%29%3B%20return%20done%20%3F%20%27cleaned%27%20%3A%20%27skipped%27%3B%20%7D%20%20let%20total%20%3D%200%3B%20for%20%28const%20s%20of%20SECTIONS%29%20%7B%20const%20tabBtn%20%3D%20q%28%60%5Bdata-e2e%3D%24%7Bs.tab%7D%5D%60%29%3B%20if%20%28%21tabBtn%29%20%7B%20log%28%60%D9%85%D8%A7%20%D9%84%D9%82%D9%8A%D8%AA%20%D8%AA%D8%A8%D9%88%D9%8A%D8%A8%20%C2%AB%24%7Bs.name%7D%C2%BB%20%E2%80%94%20%D8%AA%D8%AE%D8%B7%D9%8A%D8%AA%D9%87%60%29%3B%20continue%3B%20%7D%20tabBtn.click%28%29%3B%20await%20sleep%283000%29%3B%20const%20links%20%3D%20await%20collect%28s.item%29%3B%20if%20%28%21links.length%29%20%7B%20log%28%60%24%7Bs.name%7D%3A%20%D9%85%D8%A7%20%D9%81%D9%8A%D9%87%20%D8%B4%D9%8A%D8%A1%60%29%3B%20continue%3B%20%7D%20log%28%60%24%7Bs.name%7D%3A%20%D9%81%D9%8A%D9%87%20%24%7Blinks.length%7D%20%E2%80%94%20%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81%E2%80%A6%20%D9%84%D8%A7%20%D8%AA%D8%B3%D9%83%D8%B1%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%60%29%3B%20let%20n%20%3D%200%3B%20for%20%28const%20href%20of%20links%29%20%7B%20const%20r%20%3D%20await%20cleanOne%28s.tab%2C%20s.item%2C%20href%29%3B%20if%20%28r%20%3D%3D%3D%20%27cleaned%27%29%20%7B%20n%2B%2B%3B%20total%2B%2B%3B%20%7D%20if%20%28n%20%26%26%20n%20%25%2010%20%3D%3D%3D%200%29%20log%28%60%24%7Bs.name%7D%3A%20%D8%AA%D9%85%20%24%7Bn%7D%20%D9%85%D9%86%20%24%7Blinks.length%7D%60%29%3B%20%7D%20log%28%60%24%7Bs.name%7D%3A%20%D8%AE%D9%84%D8%B5%20%E2%9C%85%20%28%24%7Bn%7D%29%60%29%3B%20%7D%20window.scrollTo%280%2C%200%29%3B%20log%28%60%D8%A7%D9%86%D8%AA%D9%87%D9%89%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1%20%E2%9C%85%20%D8%A7%D9%84%D9%85%D8%AC%D9%85%D9%88%D8%B9%3A%20%24%7Btotal%7D%20%E2%80%94%20%D8%AD%D8%AF%D9%91%D8%AB%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%B4%D9%88%D9%81%20%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%60%29%3B%20alert%28%60%D8%AE%D9%84%D8%B5%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%E2%9C%85%5Cn%D8%A7%D9%84%D9%85%D8%AC%D9%85%D9%88%D8%B9%3A%20%24%7Btotal%7D%5Cn%D8%AD%D8%AF%D9%91%D8%AB%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%B4%D9%88%D9%81%20%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9.%60%29%3B%20%7D%29%28%29%3B" onclick="return false">🧹 منظف تيك توك</a><div class="hint">☝️ السحب يعني: اضغط على الزر باستمرار وحرّكه فوق شريط المفضلة ثم أفلته. (الضغط عليه هنا ما يسوي شيء)</div></li>
+    <li>افتح <b>صفحة حسابك</b> في تيك توك (تسجيل دخولك أولًا): <span class="mono">tiktok.com/@اسم_حسابك</span></li>
+    <li>اضغط «منظف تيك توك» من شريط المفضلة، وخلّه يشتغل. يمسح الإعجابات ثم المحفوظات ثم إعادات النشر، ويخبرك بالتقدم أول بأول.</li>
+  </ol>
+
+  <h3>الطريقة اليدوية: لصق الكود</h3>
+  <ol class="steps">
+    <li>افتح صفحة حسابك في تيك توك، ثم اضغط <span class="mono">F12</span> وافتح تبويب <span class="mono">Console</span>.</li>
+    <li>إذا ظهر لك تحذير من كروم عن اللصق، اكتب بنفسك <span class="mono">allow pasting</span> ثم اضغط Enter (حماية من كروم، تطلع أول مرة بس).</li>
+    <li>انسخ الكود التالي والصقه واضغط Enter:</li>
+  </ol>
+  <div class="toolbox">
+    <button class="copy" data-copy="tt">نسخ الكود</button>
+    <pre id="code-tt"><code>/* منظف تيك توك — يمسح إعجاباتك ومحفوظاتك وإعادات نشرك.
+   شغّله وأنت في صفحة حسابك الشخصي ومسجل دخولك. يشتغل على جهازك فقط وما يرسل أي شيء لأي جهة. */
+(async () =&gt; {
+  const sleep = ms =&gt; new Promise(r =&gt; setTimeout(r, ms));
+  const q = s =&gt; document.querySelector(s);
+  const qa = s =&gt; [...document.querySelectorAll(s)];
+  const log = (...a) =&gt; console.log(&#x27;%c[منظف تيك توك]&#x27;, &#x27;color:#25F4EE;font-weight:bold&#x27;, ...a);
+
+  if (!location.hostname.includes(&#x27;tiktok.com&#x27;)) { alert(&#x27;شغّل الكود وأنت داخل موقع tiktok.com&#x27;); return; }
+
+  const SECTIONS = [
+    { tab: &#x27;liked-tab&#x27;,     item: &#x27;user-liked-item&#x27;,  name: &#x27;الإعجابات&#x27; },
+    { tab: &#x27;favorites-tab&#x27;, item: &#x27;favorites-item&#x27;,   name: &#x27;المحفوظات&#x27; },
+    { tab: &#x27;repost-tab&#x27;,    item: &#x27;user-repost-item&#x27;, name: &#x27;إعادات النشر&#x27; },
+  ];
+  const REPOSTED = /remove|undo|إزالة|إزاله|حذف|إلغاء|الغاء|تراجع/i;
+
+  async function waitFor(sel, tries = 30) {
+    for (let i = 0; i &lt; tries; i++) { const e = q(sel); if (e) return e; await sleep(500); }
+    return null;
+  }
+
+  async function collect(item) {
+    let last = -1, stable = 0;
+    while (stable &lt; 4) {
+      window.scrollTo(0, document.body.scrollHeight);
+      await sleep(1600);
+      const n = qa(`[data-e2e=&quot;${item}&quot;] a[href*=&quot;/video/&quot;]`).length;
+      if (n === last) { stable++; } else { stable = 0; last = n; }
+    }
+    window.scrollTo(0, 0);
+    await sleep(800);
+    return [...new Set(qa(`[data-e2e=&quot;${item}&quot;] a[href*=&quot;/video/&quot;]`).map(a =&gt; a.href.split(&#x27;?&#x27;)[0]))];
+  }
+
+  async function cleanOne(tab, item, href) {
+    const a = qa(`[data-e2e=&quot;${item}&quot;] a[href*=&quot;/video/&quot;]`).find(x =&gt; x.href.split(&#x27;?&#x27;)[0] === href);
+    if (!a) return &#x27;missing&#x27;;
+    a.click();
+    if (!await waitFor(&#x27;[data-e2e=browse-close]&#x27;)) return &#x27;no-modal&#x27;;
+    await sleep(1500);
+    let done = false;
+    if (tab === &#x27;liked-tab&#x27;) {
+      const b = q(&#x27;[data-e2e=browse-like-icon]&#x27;)?.closest(&#x27;button&#x27;);
+      if (b &amp;&amp; b.getAttribute(&#x27;aria-pressed&#x27;) === &#x27;true&#x27;) { b.click(); done = true; }
+    } else if (tab === &#x27;favorites-tab&#x27;) {
+      const p = q(&#x27;[data-e2e=browse-favorite-icon] svg path&#x27;);
+      const b = q(&#x27;[data-e2e=browse-favorite-icon]&#x27;)?.closest(&#x27;button&#x27;);
+      if (b &amp;&amp; p &amp;&amp; p.getAttribute(&#x27;fill&#x27;) === &#x27;#FACE15&#x27;) { b.click(); done = true; }
+    } else {
+      const r = q(&#x27;[data-e2e=video-share-repost]&#x27;);
+      if (r &amp;&amp; REPOSTED.test(r.getAttribute(&#x27;aria-label&#x27;) || &#x27;&#x27;)) { r.click(); done = true; }
+    }
+    await sleep(1400);
+    q(&#x27;[data-e2e=browse-close]&#x27;)?.click();
+    await sleep(900);
+    return done ? &#x27;cleaned&#x27; : &#x27;skipped&#x27;;
+  }
+
+  let total = 0;
+  for (const s of SECTIONS) {
+    const tabBtn = q(`[data-e2e=${s.tab}]`);
+    if (!tabBtn) { log(`ما لقيت تبويب «${s.name}» — تخطيته`); continue; }
+    tabBtn.click();
+    await sleep(3000);
+    const links = await collect(s.item);
+    if (!links.length) { log(`${s.name}: ما فيه شيء`); continue; }
+    log(`${s.name}: فيه ${links.length} — بدأ التنظيف… لا تسكر الصفحة`);
+    let n = 0;
+    for (const href of links) {
+      const r = await cleanOne(s.tab, s.item, href);
+      if (r === &#x27;cleaned&#x27;) { n++; total++; }
+      if (n &amp;&amp; n % 10 === 0) log(`${s.name}: تم ${n} من ${links.length}`);
+    }
+    log(`${s.name}: خلص ✅ (${n})`);
+  }
+  window.scrollTo(0, 0);
+  log(`انتهى كل شيء ✅ المجموع: ${total} — حدّث الصفحة وشوف النتيجة`);
+  alert(`خلص التنظيف ✅\nالمجموع: ${total}\nحدّث الصفحة وشوف النتيجة.`);
+})();
+</code></pre>
+  </div>
+
+  <div class="phone">
+    <b>📱 تعليقاتك في تيك توك؟</b>
+    <p>هذي ما تنحذف من المتصفح أبدًا، لازم من جوالك: افتح تطبيق تيك توك ← <b>الملف الشخصي</b> ← قائمة <b>☰</b> ← <b>الإعدادات والخصوصية</b> ← <b>مركز النشاط</b> ← <b>سجل التعليقات</b> ← اضغط على أي تعليق يوديك لمقطعه ← اضغط مطولًا على تعليقك واختر <b>حذف</b>. كررها لكل تعليق.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="dot" style="background:var(--x)"></span>إكس (تويتر)</h2>
+  <p>يمسح: <b>الإعجابات</b> و<b>العلامات المرجعية (المحفوظات)</b> و<b>إعادات النشر</b> — الكود واحد، ويعرف وش يمسح من الصفحة اللي تفتحها.</p>
+
+  <h3>الطريقة الأسهل: زر في المفضلة</h3>
+  <ol class="steps">
+    <li>أظهر شريط المفضلة: <span class="mono">Ctrl+Shift+B</span> (ماك: <span class="mono">Cmd+Shift+B</span>).</li>
+    <li>اسحب الزر التالي إلى شريط المفضلة: <a class="bmk x" href="javascript:%D8%B4%D8%BA%D9%91%D9%84%D9%87%20%D9%88%D8%A3%D9%86%D8%AA%20%D9%85%D8%B3%D8%AC%D9%84%20%D8%AF%D8%AE%D9%88%D9%84%D9%83%20%D9%81%D9%8A%20x.com.%20%D9%8A%D8%B4%D8%AA%D8%BA%D9%84%20%D8%B9%D9%84%D9%89%20%D8%AC%D9%87%D8%A7%D8%B2%D9%83%20%D9%81%D9%82%D8%B7%20%D9%88%D9%85%D8%A7%20%D9%8A%D8%B1%D8%B3%D9%84%20%D8%A3%D9%8A%20%D8%B4%D9%8A%D8%A1%20%D9%84%D8%A3%D9%8A%20%D8%AC%D9%87%D8%A9.%20%2A/%20%28async%20%28%29%20%3D%3E%20%7B%20const%20sleep%20%3D%20ms%20%3D%3E%20new%20Promise%28r%20%3D%3E%20setTimeout%28r%2C%20ms%29%29%3B%20const%20q%20%3D%20s%20%3D%3E%20document.querySelector%28s%29%3B%20const%20log%20%3D%20%28...a%29%20%3D%3E%20console.log%28%27%25c%5B%D9%85%D9%86%D8%B8%D9%81%20%D8%A5%D9%83%D8%B3%5D%27%2C%20%27color%3A%231d9bf0%3Bfont-weight%3Abold%27%2C%20...a%29%3B%20%20if%20%28%21/%28%5E%7C%5C.%29%28x%7Ctwitter%29%5C.com%24/.test%28location.hostname%29%29%20%7B%20alert%28%27%D8%B4%D8%BA%D9%91%D9%84%20%D8%A7%D9%84%D9%83%D9%88%D8%AF%20%D9%88%D8%A3%D9%86%D8%AA%20%D8%AF%D8%A7%D8%AE%D9%84%20%D9%85%D9%88%D9%82%D8%B9%20x.com%27%29%3B%20return%3B%20%7D%20%20let%20removed%20%3D%200%2C%20idle%20%3D%200%3B%20log%28%27%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81%E2%80%A6%20%D9%84%D8%A7%20%D8%AA%D8%B3%D9%83%D8%B1%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%27%29%3B%20while%20%28idle%20%3C%206%29%20%7B%20const%20unlike%20%3D%20q%28%27button%5Bdata-testid%3D%22unlike%22%5D%27%29%3B%20const%20unbookmark%20%3D%20q%28%27button%5Bdata-testid%3D%22removeBookmark%22%5D%27%29%3B%20const%20unrepost%20%3D%20q%28%27article%20button%5Bdata-testid%3D%22unretweet%22%5D%27%29%3B%20if%20%28unlike%29%20%7B%20unlike.click%28%29%3B%20removed%2B%2B%3B%20idle%20%3D%200%3B%20await%20sleep%28700%29%3B%20continue%3B%20%7D%20if%20%28unbookmark%29%20%7B%20unbookmark.click%28%29%3B%20removed%2B%2B%3B%20idle%20%3D%200%3B%20await%20sleep%28700%29%3B%20continue%3B%20%7D%20if%20%28unrepost%29%20%7B%20unrepost.click%28%29%3B%20await%20sleep%281000%29%3B%20const%20c%20%3D%20q%28%27%5Bdata-testid%3D%22unretweetConfirm%22%5D%27%29%3B%20if%20%28c%29%20%7B%20c.click%28%29%3B%20removed%2B%2B%3B%20idle%20%3D%200%3B%20await%20sleep%281300%29%3B%20continue%3B%20%7D%20await%20sleep%28600%29%3B%20continue%3B%20%7D%20window.scrollBy%280%2C%201600%29%3B%20await%20sleep%281500%29%3B%20idle%2B%2B%3B%20%7D%20log%28%60%D8%AE%D9%84%D8%B5%20%E2%9C%85%20%D8%AA%D9%85%D8%AA%20%D8%A7%D9%84%D8%A5%D8%B2%D8%A7%D9%84%D8%A9%3A%20%24%7Bremoved%7D%20%E2%80%94%20%D8%AD%D8%AF%D9%91%D8%AB%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%B4%D9%88%D9%81%20%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%60%29%3B%20alert%28%60%D8%AE%D9%84%D8%B5%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%E2%9C%85%5Cn%D8%AA%D9%85%D8%AA%20%D8%A7%D9%84%D8%A5%D8%B2%D8%A7%D9%84%D8%A9%3A%20%24%7Bremoved%7D%5Cn%D8%AD%D8%AF%D9%91%D8%AB%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%B4%D9%88%D9%81%20%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9.%60%29%3B%20%7D%29%28%29%3B" onclick="return false">🧹 منظف إكس</a></li>
+    <li>سجل دخولك في إكس، وافتح الصفحة اللي تبغى تنظفها:
+      <ul>
+        <li>الإعجابات: <span class="mono">x.com/i/history/likes</span></li>
+        <li>العلامات المرجعية: <span class="mono">x.com/i/bookmarks</span></li>
+        <li>إعادات النشر: افتح ملفك الشخصي ثم تبويب <b>«المُعاد نشرها»</b></li>
+      </ul>
+    </li>
+    <li>اضغط «منظف إكس» من شريط المفضلة. كررها في كل صفحة من الصفحات الثلاث.</li>
+  </ol>
+
+  <h3>الطريقة اليدوية: لصق الكود</h3>
+  <ol class="steps">
+    <li>افتح الصفحة المطلوبة في إكس، اضغط <span class="mono">F12</span> ← <span class="mono">Console</span>، واكتب <span class="mono">allow pasting</span> إذا طلبها كروم.</li>
+    <li>انسخ الكود التالي والصقه واضغط Enter:</li>
+  </ol>
+  <div class="toolbox">
+    <button class="copy" data-copy="x">نسخ الكود</button>
+    <pre id="code-x"><code>/* منظف إكس — يمسح إعجاباتك وعلاماتك المرجعية وإعادات نشرك، حسب الصفحة اللي أنت واقف فيها.
+   شغّله وأنت مسجل دخولك في x.com. يشتغل على جهازك فقط وما يرسل أي شيء لأي جهة. */
+(async () =&gt; {
+  const sleep = ms =&gt; new Promise(r =&gt; setTimeout(r, ms));
+  const q = s =&gt; document.querySelector(s);
+  const log = (...a) =&gt; console.log(&#x27;%c[منظف إكس]&#x27;, &#x27;color:#1d9bf0;font-weight:bold&#x27;, ...a);
+
+  if (!/(^|\.)(x|twitter)\.com$/.test(location.hostname)) { alert(&#x27;شغّل الكود وأنت داخل موقع x.com&#x27;); return; }
+
+  let removed = 0, idle = 0;
+  log(&#x27;بدأ التنظيف… لا تسكر الصفحة&#x27;);
+  while (idle &lt; 6) {
+    const unlike = q(&#x27;button[data-testid=&quot;unlike&quot;]&#x27;);
+    const unbookmark = q(&#x27;button[data-testid=&quot;removeBookmark&quot;]&#x27;);
+    const unrepost = q(&#x27;article button[data-testid=&quot;unretweet&quot;]&#x27;);
+    if (unlike) { unlike.click(); removed++; idle = 0; await sleep(700); continue; }
+    if (unbookmark) { unbookmark.click(); removed++; idle = 0; await sleep(700); continue; }
+    if (unrepost) {
+      unrepost.click(); await sleep(1000);
+      const c = q(&#x27;[data-testid=&quot;unretweetConfirm&quot;]&#x27;);
+      if (c) { c.click(); removed++; idle = 0; await sleep(1300); continue; }
+      await sleep(600); continue;
+    }
+    window.scrollBy(0, 1600);
+    await sleep(1500);
+    idle++;
+  }
+  log(`خلص ✅ تمت الإزالة: ${removed} — حدّث الصفحة وشوف النتيجة`);
+  alert(`خلص التنظيف ✅\nتمت الإزالة: ${removed}\nحدّث الصفحة وشوف النتيجة.`);
+})();
+</code></pre>
+  </div>
+</section>
+
+<section>
+  <h2><span class="dot" style="background:var(--warn)"></span>قبل ما تبدأ</h2>
+  <div class="warn-box">
+    <p><b>الحذف نهائي.</b> اللي ينمسح ما ينرجع. تأكد أنك فعلاً تبغى تمسح كل شيء قبل التشغيل.</p>
+  </div>
+  <ul style="margin-top:14px">
+    <li>الكود <b>آمن لإعادة التشغيل</b>: لو وقف أو قطع عليك، شغّله مرة ثانية ويكمل على الباقي.</li>
+    <li>لو حسابك فيه آلاف العناصر، التنظيف ياخذ وقت (دقائق إلى ساعة). خلّ الصفحة مفتوحة ولا تسكرها.</li>
+    <li>لو أوقفك الموقع مؤقتًا بسبب كثرة العمليات، انتظر ساعة وأعد التشغيل.</li>
+    <li>الأداة تعتمد على شكل الموقع الحالي؛ لو تيك توك أو إكس غيّروا تصميمهم قد يتوقف الكود عن العمل، وهذا طبيعي.</li>
+    <li>الأداة غير تابعة لتيك توك ولا إكس، والاستخدام على مسؤوليتك.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="dot" style="background:var(--ok)"></span>ليش ما فيه موقع يسويها بضغطة زر؟</h2>
+  <p>لأن تيك توك ما تعطي أي طريقة رسمية للمسح الجماعي، وإكس صارت تأخذ مقابل مالي عن كل عملية. أي موقع يعرض عليك «نظف حسابك تلقائيًا» لازم ياخذ دخولك الكامل — وهذا خطر على حسابك. الطريقة هنا أأمن: كل شيء يصير <b>داخل متصفحك أنت</b>، والكود مكشوف قدامك، تقدر تقرأه أو تسأل أي مبرمج عنه قبل التشغيل.</p>
+</section>
+
+<footer>
+  أداة مجانية للجميع · تعمل بالكامل على جهاز الزائر · لا تجمع أي بيانات
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const id = btn.dataset.copy==='tt' ? 'code-tt' : 'code-x';
+    const text = document.getElementById(id).innerText;
+    try { await navigator.clipboard.writeText(text); btn.textContent='تم النسخ ✓'; }
+    catch(e){
+      const r=document.createRange(); r.selectNodeContents(document.getElementById(id));
+      const s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='حددناه لك — انسخه';
+    }
+    setTimeout(()=>btn.textContent='نسخ الكود', 2500);
+  });
+});
+</script>
+</body>
+</html>

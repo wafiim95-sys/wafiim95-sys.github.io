@@ -301,15 +301,15 @@ filters.hidden=false;search.addEventListener('input',render);render();
   const tab=e.target.closest('button');if(!tab||tab.getAttribute('aria-pressed')==='true'||reduce.matches)return;
   cloud?.remove();const r=grid.getBoundingClientRect(),top=Math.max(r.top,0),bottom=Math.min(r.bottom,innerHeight),left=Math.max(r.left,0),right=Math.min(r.right,innerWidth);if(bottom<=top||right<=left)return;
   const layer=document.createElement('div');layer.className='ink-cloud';layer.setAttribute('aria-hidden','true');Object.assign(layer.style,{top:top+'px',left:left+'px',width:right-left+'px',height:bottom-top+'px'});document.body.append(layer);cloud=layer;
-  for(let i=0;i<8;i++){const blot=document.createElement('i');blot.className='ink-smudge';Object.assign(blot.style,{left:(100-(i%4)*27-16)+'%',top:(i<4?'-8%':'35%'),width:'36%',height:'66%'});layer.append(blot);blot.animate([{opacity:0,transform:'scale(.46) translate(8%,-4%)'},{opacity:.96,transform:'scale(.87) translate(0,0)',offset:.38},{opacity:0,transform:'scale(1.52) translate(-8%,9%)'}],{duration:350,delay:i*9,easing:'ease-out',fill:'both'});}
-  setTimeout(()=>layer.remove(),430);
+  for(let i=0;i<8;i++){const blot=document.createElement('i');blot.className='ink-smudge';Object.assign(blot.style,{left:(100-(i%4)*27-16)+'%',top:(i<4?'-8%':'35%'),width:'36%',height:'66%'});layer.append(blot);blot.animate([{opacity:0,transform:'scale(.46) translate(8%,-4%)'},{opacity:.96,transform:'scale(.87) translate(0,0)',offset:.38},{opacity:0,transform:'scale(1.52) translate(-8%,9%)'}],{duration:1250,delay:i*55,easing:'ease-out',fill:'both'});}
+  setTimeout(()=>layer.remove(),1750);
  },true);
  function glow(){frame=0;const spread=42+15*Math.sin(scrollY/520);lamp.style.setProperty('--lamp-y',(reduce.matches?38:spread.toFixed(1))+'%')}
  addEventListener('scroll',()=>{if(!frame&&document.documentElement.dataset.reading==='night'&&!reduce.matches)frame=requestAnimationFrame(glow)},{passive:true});reduce.addEventListener('change',glow);glow();
  const clocks=new Map();const restore=()=>{for(const [el,item] of clocks){cancelAnimationFrame(item.id);el.textContent=item.text;el.removeAttribute('aria-label')}clocks.clear()};
  if('IntersectionObserver'in window){const observer=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;observer.unobserve(e.target);if(reduce.matches)continue;
   const el=e.target,text=el.textContent,end=Number(text);if(!Number.isInteger(end)||end<1)continue;const first=performance.now();const label=document.createElement('span');label.setAttribute('aria-hidden','true');el.replaceChildren(label);
-  const tick=now=>{if(reduce.matches||now-first>=440){el.textContent=text;clocks.delete(el);return}label.textContent=String(Math.min(end,Math.floor(end*Math.max(0,(now-first)/440)))).padStart(2,'0');clocks.set(el,{id:requestAnimationFrame(tick),text})};clocks.set(el,{id:requestAnimationFrame(tick),text});
+  const tick=now=>{if(reduce.matches||now-first>=1600){el.textContent=text;clocks.delete(el);return}label.textContent=String(Math.min(end,Math.floor(end*Math.max(0,(now-first)/1600)))).padStart(2,'0');clocks.set(el,{id:requestAnimationFrame(tick),text})};clocks.set(el,{id:requestAnimationFrame(tick),text});
  }},{threshold:.65});document.querySelectorAll('.card .folio').forEach(el=>observer.observe(el));reduce.addEventListener('change',()=>{if(reduce.matches)restore()});addEventListener('beforeprint',restore)}
 })();
 </script></body></html>

@@ -36,6 +36,13 @@
 .thread-tab{position:absolute;pointer-events:none;z-index:3;width:10px;height:12px;color:#92723f;opacity:0;transition:opacity .16s;filter:drop-shadow(0 1px 1px #543d2333)}
 .thread-tab path{fill:#c79b43;stroke:#806023;stroke-width:.6}
 @media(prefers-reduced-motion:reduce){.thread-tab{transition:none}.thread-glint{display:none}}
+
+/* A quiet ink impression on the chosen tab. The grid updates immediately. */
+.filters button{position:relative;isolation:isolate}
+.filters button.ink-stamped::after{content:"";position:absolute;pointer-events:none;z-index:-1;inset:3px;border:1px solid #ebd098;border-radius:6px;box-shadow:inset 0 0 0 1px #f4d97538;opacity:.77}
+.filters button.ink-hit::after{animation:ink-press .32s cubic-bezier(.19,.67,.36,1) both}
+@keyframes ink-press{0%{opacity:0;transform:scale(1.24,.78) rotate(-3deg)}44%{opacity:1;transform:scale(.96,.95) rotate(1deg)}100%{opacity:.77;transform:none}}
+@media(prefers-reduced-motion:reduce){.filters button.ink-hit::after{animation:none}}
 </style></head><body>
 <header class="mast"><div class="wrap bar"><a class="brand" href="./"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#173b32"/><path d="M10 13q5-3 10 2 5-5 10-2v14q-5-3-10 2-5-5-10-2z M20 15v14" fill="none" stroke="#f2e6c7" stroke-width="1.6" stroke-linejoin="round"/></svg><span>زاد العلم</span></a><nav aria-label="التنقل الرئيسي"><a href="#courses">الدورات</a><a href="#learning">فضل طلب العلم</a></nav></div></header>
 <section class="hero wrap" aria-labelledby="site-title"><svg class="ornament" aria-hidden="true" viewBox="0 0 500 320" preserveAspectRatio="xMinYMid slice"><defs><pattern id="tile" width="60" height="60" patternUnits="userSpaceOnUse"><path d="m30 0 9 21 21 9-21 9-9 21-9-21-21-9 21-9z M0 0l15 15 M60 0 45 15 M0 60l15-15 M60 60 45 45" fill="none" stroke="#376551" stroke-width=".7" opacity=".25"/></pattern><linearGradient id="art"><stop stop-color="#c7d8c6"/><stop offset="1" stop-color="#e4eddf"/></linearGradient></defs><path d="M0 0h500v320H0z" fill="url(#art)"/><path d="M0 0h500v320H0z" fill="url(#tile)"/><g fill="none" stroke="#416a59" opacity=".35" stroke-width="2"><path d="M38 320V195Q38 113 210 22q172 91 172 173v125"/><path d="M63 320V194Q63 129 210 48q147 81 147 146v126"/><path d="M88 320V193Q88 144 210 74q122 70 122 119v127"/></g></svg><div class="intro"><p class="kicker"><span></span> دليل الدورات الشرعية المجانية</p><h1 id="site-title">زاد العلم</h1><p class="sub">تصفّح الدورات واختر ما يناسبك.</p></div><figure class="featured verse-book"><div class="book-stage" aria-live="polite"><svg class="book-art" aria-hidden="true" viewBox="0 0 384 112" preserveAspectRatio="none"><defs><linearGradient id="book-paper" x2="1" y2="0"><stop stop-color="#eee5d0"/><stop offset=".12" stop-color="#f8f3e6"/><stop offset=".52" stop-color="#fcf9ef"/><stop offset=".9" stop-color="#f6f0e1"/><stop offset="1" stop-color="#ece1c8"/></linearGradient></defs><path d="M7 12Q103 2 192 7Q282 2 377 12L377 103Q279 99 192 108Q104 99 7 103Z" fill="#cec2a5" stroke="#a79c81" stroke-width=".85"/><path d="M9 11Q103 0 192 6Q282 0 375 11L374 99Q280 94 192 105Q104 94 10 99Z" fill="url(#book-paper)" stroke="#b5a98b" stroke-width=".7"/><path d="M19 19Q104 11 192 14Q279 11 365 19L364 89Q279 85 192 94Q106 85 20 89Z" fill="none" stroke="#b6ac8f" stroke-width=".65"/><path d="m19 47 4 5-4 5-4-5zm346 0 4 5-4 5-4-5z" fill="#f7f0dd" stroke="#a69a7b" stroke-width=".65"/><path d="M178 104q14 4 28 0" fill="none" stroke="#9d9277" stroke-width=".65"/></svg><div class="book-leaf" aria-hidden="true"></div><button type="button" class="book-audio-tap" aria-label="اضغط على الكتاب لسماع الدعاء" hidden></button><div class="page-set"><blockquote>﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</blockquote><a class="page-source" href="https://quran.com/20/114">من سورة طه، الآية ١١٤</a></div></div><figcaption><div class="book-credits"><small><span class="tap-note" hidden>اضغط على الكتاب لسماع الدعاء · </span><span class="verse-count" aria-label="الصفحة ١ من ٣">١ / ٣</span> · بصوت مشاري العفاسي · <a href="https://alquran.cloud/cdn">المصدر</a></small></div></figcaption><audio id="verse-audio" src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/2462.mp3#t=13.54" preload="none"></audio></figure></section>
@@ -132,4 +139,32 @@ filters.hidden=false;search.addEventListener('input',render);render();
  document.fonts.ready.then(draw);new ResizeObserver(draw).observe(hero);draw();
 })();
 </script>
-</body></html>
+<script>
+(()=>{
+ const filters=document.querySelector('.filters'),grid=document.querySelector('.grid'),cards=[...grid.querySelectorAll('.card')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const motion=new Map();let stamped=null;
+ const near=(r)=>r.bottom>=-24&&r.top<=innerHeight+24;
+ const cancel=()=>{for(const a of motion.values())a.cancel();motion.clear();stamped?.classList.remove('ink-hit')};
+ filters.addEventListener('click',event=>{
+  const button=event.target.closest('button');if(!button||!filters.contains(button)||button.getAttribute('aria-pressed')==='true')return;
+  const before=new Map();for(const card of cards){if(card.hidden)continue;const r=card.getBoundingClientRect();if(near(r))before.set(card,r)}
+  const gridTop=grid.getBoundingClientRect().top;
+  requestAnimationFrame(()=>{
+   if(button.getAttribute('aria-pressed')!== 'true')return;
+   const after=new Map();cancel();
+   stamped?.classList.remove('ink-stamped');stamped=button;button.classList.add('ink-stamped');
+   if(reduce.matches||typeof grid.animate!=='function')return;
+   void button.offsetWidth;button.classList.add('ink-hit');
+   const scrollAdjust=grid.getBoundingClientRect().top-gridTop;
+   for(const card of cards){if(card.hidden)continue;const r=card.getBoundingClientRect();if(near(r))after.set(card,r)}
+   for(const [card,r] of after){
+    const old=before.get(card),x=old?Math.max(-20,Math.min(20,old.left-r.left)):12,y=old?Math.max(-22,Math.min(22,old.top+scrollAdjust-r.top)):7;
+    if(old&&x===0&&y===0)continue;
+    const a=card.animate([{transform:`translate(${x}px,${y}px)`,opacity:old?1:.72},{transform:'translate(0,0)',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
+    motion.set(card,a);a.onfinish=()=>{if(motion.get(card)===a)motion.delete(card)};
+   }
+  });
+ },true);
+ reduce.addEventListener('change',()=>{if(reduce.matches)cancel()});
+})();
+</script></body></html>

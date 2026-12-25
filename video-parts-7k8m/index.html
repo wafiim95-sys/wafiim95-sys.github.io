@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>تنزيل أجزاء الدرس ٧</title>
+<style>html{color-scheme:light}body{font:18px/1.7 system-ui,sans-serif;max-width:38rem;margin:2rem auto;padding:0 1.1rem;color:#15271e;background:#f7f4e9}h1{font-size:1.6rem}button{font:inherit;display:block;padding:.55rem 1rem;border:0;border-radius:6px;background:#174432;color:white;margin:.75rem 0;cursor:pointer}button:disabled{opacity:.5;cursor:wait}a{color:#174432}#status{min-height:1.7em}</style>
+<h1>تنزيل أجزاء الدرس ٧</h1>
+<p>ملف ZIP واحد بحجم ١٤٩ ميغابايت تقريبًا، وفيه الأجزاء الثمانية دون ضغط الفيديو أو تغيير جودته.</p>
+<button id="save" type="button">تنزيل ملف ZIP</button>
+<p id="status" role="status" aria-live="polite"></p>
+<p>بعد التنزيل فكّ ضغط الملف على الكمبيوتر، ثم ضع الأجزاء الثمانية في <a href="/join-video-7k8m.html">صفحة جمع الفيديو</a>.</p>
+<script>
+const config = {"headers":["UEsDBBQAAAAAACcrmV3OqXwPL5gbAS+YGwEQAAAAbGVzc29uLTA3LnBhcnQwMQ==","UEsDBBQAAAAAACcrmV1wbO66L5gbAS+YGwEQAAAAbGVzc29uLTA3LnBhcnQwMg==","UEsDBBQAAAAAACcrmV15eea9L5gbAS+YGwEQAAAAbGVzc29uLTA3LnBhcnQwMw==","UEsDBBQAAAAAACcrmV0FAO0VL5gbAS+YGwEQAAAAbGVzc29uLTA3LnBhcnQwNA==","UEsDBBQAAAAAACcrmV3X+jpoL5gbAS+YGwEQAAAAbGVzc29uLTA3LnBhcnQwNQ==","UEsDBBQAAAAAACcrmV2q4ZPFL5gbAS+YGwEQAAAAbGVzc29uLTA3LnBhcnQwNg==","UEsDBBQAAAAAACcrmV3X+EvyL5gbAS+YGwEQAAAAbGVzc29uLTA3LnBhcnQwNw==","UEsDBBQAAAAAACcrmV1MNlrZL5gbAS+YGwEQAAAAbGVzc29uLTA3LnBhcnQwOA=="],"names":["lesson-07.part01","lesson-07.part02","lesson-07.part03","lesson-07.part04","lesson-07.part05","lesson-07.part06","lesson-07.part07","lesson-07.part08"],"tail":"UEsBAhQDFAAAAAAAJyuZXc6pfA8vmBsBL5gbARAAAAAAAAAAAAAAAKSBAAAAAGxlc3Nvbi0wNy5wYXJ0MDFQSwECFAMUAAAAAAAnK5ldcGzuui+YGwEvmBsBEAAAAAAAAAAAAAAApIFdmBsBbGVzc29uLTA3LnBhcnQwMlBLAQIUAxQAAAAAACcrmV15eea9L5gbAS+YGwEQAAAAAAAAAAAAAACkgbowNwJsZXNzb24tMDcucGFydDAzUEsBAhQDFAAAAAAAJyuZXQUA7RUvmBsBL5gbARAAAAAAAAAAAAAAAKSBF8lSA2xlc3Nvbi0wNy5wYXJ0MDRQSwECFAMUAAAAAAAnK5ld1/o6aC+YGwEvmBsBEAAAAAAAAAAAAAAApIF0YW4EbGVzc29uLTA3LnBhcnQwNVBLAQIUAxQAAAAAACcrmV2q4ZPFL5gbAS+YGwEQAAAAAAAAAAAAAACkgdH5iQVsZXNzb24tMDcucGFydDA2UEsBAhQDFAAAAAAAJyuZXdf4S/IvmBsBL5gbARAAAAAAAAAAAAAAAKSBLpKlBmxlc3Nvbi0wNy5wYXJ0MDdQSwECFAMUAAAAAAAnK5ldTDZa2S+YGwEvmBsBEAAAAAAAAAAAAAAApIGLKsEHbGVzc29uLTA3LnBhcnQwOFBLBQYAAAAACAAIAPABAADowtwIAAA=","sha":"10b486744cfefef3e88c70118a1f5e9f8e818eccc2cefd3fcde7fb996901aeab"};
+const b = document.getElementById('save'), s = document.getElementById('status');
+const decoded = str => Uint8Array.from(atob(str), x => x.charCodeAt(0));
+b.addEventListener('click', async () => {
+ b.disabled=true;
+ try {
+  const components=[];
+  for(let i=0;i<config.names.length;i++) {
+   s.textContent=`جارٍ تجهيز التنزيل (${i+1} من ${config.names.length})…`;
+   const name=config.names[i]; const r=await fetch('./'+name, {credentials:'omit', mode:'same-origin'});
+   if(!r.ok) throw new Error('download');
+   const part=await r.blob(); if(part.size!==18585647) throw new Error('size');
+   components.push(decoded(config.headers[i]),part);
+  }
+  const archive=new Blob([...components, decoded(config.tail)],{type:'application/zip'});
+  s.textContent='جارٍ التحقق من الملف…';
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await archive.arrayBuffer()));
+  if(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')!==config.sha) throw new Error('hash');
+  const url=URL.createObjectURL(archive), link=document.createElement('a');
+  link.href=url; link.download='lesson-07-parts.zip'; document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),120000); s.textContent='تم التحقق من الملف، وبدأ التنزيل.';
+ } catch (_) {s.textContent='لم يكتمل التنزيل. جرّب مرة ثانية بعد التأكد من اتصال الإنترنت.';}
+ finally {b.disabled=false;}
+});
+</script>
+</html>
